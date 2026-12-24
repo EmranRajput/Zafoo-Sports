@@ -1,0 +1,1884 @@
+@font-face {
+  font-family: Campaign;
+  src: url(../hero/fonts/bebas-neue.woff) format('woff');
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url(../hero/fonts/barlow-condensed-semibold.woff2) format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url(../hero/fonts/barlow-condensed-bold.woff) format('woff');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url(../hero/fonts/barlow-condensed-extrabold.woff2) format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url(../hero/fonts/dm-sans.woff) format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url(../hero/fonts/dm-sans-bold.woff) format('woff');
+  font-weight: 700;
+  font-display: swap;
+}
+.zafoo-hero {
+  color-scheme: dark;
+  line-height: normal;
+  --arena: radial-gradient(ellipse at 65% 55%, #424d05, #080903 55%, #000);
+  --accent: #cefa00;
+  --hair: #ffffff35;
+  --head: clamp(3.55rem, 1.75rem + 2.6vw, 5.75rem);
+  --gutter: 4.1cqw;
+  font-family: DM, Arial, sans-serif;
+  background: #000;
+  color: #fafafa;
+  -webkit-font-smoothing: antialiased;
+}
+:where(.zafoo-hero) * {
+  box-sizing: border-box;
+}
+:where(.zafoo-hero) p,
+:where(.zafoo-hero) h1,
+:where(.zafoo-hero) h2,
+:where(.zafoo-hero) h3,
+:where(.zafoo-hero) figure {
+  margin: 0;
+}
+:where(.zafoo-hero) button,
+:where(.zafoo-hero) input,
+:where(.zafoo-hero) textarea {
+  font: inherit;
+  color: inherit;
+}
+:where(.zafoo-hero) button,
+:where(.zafoo-hero) a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+:where(.zafoo-hero) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+:where(.zafoo-hero) button:focus-visible,
+:where(.zafoo-hero) a:focus-visible,
+:where(.zafoo-hero) input:focus-visible,
+:where(.zafoo-hero) textarea:focus-visible {
+  outline: 3px solid #fcbd44;
+  outline-offset: 4px;
+}
+:where(.zafoo-hero) button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:where(.zafoo-hero) .fabric img {
+  display: block;
+  position: absolute;
+  max-width: none;
+}
+:where(.zafoo-hero) button .icon {
+  pointer-events: none;
+}
+:where(.zafoo-hero) [hidden] {
+  display: none !important;
+}
+
+:where(.zafoo-hero) .icon {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:where(.zafoo-hero) .showcase {
+  container-type: inline-size;
+  max-width: 128rem;
+  margin-inline: auto;
+  grid-template-rows: auto 1fr;
+  min-height: min(100svh, 68vw);
+}
+:where(.zafoo-hero) header {
+  height: var(--head);
+  border-bottom: 1px solid #fff6;
+  background: #020202;
+  z-index: 5;
+}
+:where(.zafoo-hero) .topbar {
+  padding: 0 3cqw 0.26cqw var(--gutter);
+}
+:where(.zafoo-hero) .wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.85cqw;
+}
+:where(.zafoo-hero) .wordmark img {
+  width: calc(1.25rem + 2.5cqw);
+  height: auto;
+}
+:where(.zafoo-hero) .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.27em;
+  white-space: nowrap;
+  font:
+    700 calc(0.72rem + 1.24cqw)/1 Barlow,
+    Impact,
+    sans-serif;
+  transform-origin: left;
+  transform: skewX(-20deg) scaleX(1.46);
+  -webkit-text-stroke: 0.025em;
+}
+:where(.zafoo-hero) .brand strong {
+  font-weight: inherit;
+}
+:where(.zafoo-hero) .brand small {
+  font-size: inherit;
+  color: var(--accent);
+}
+:where(.zafoo-hero) .primary,
+:where(.zafoo-hero) .header-actions {
+  display: flex;
+  align-items: center;
+}
+:where(.zafoo-hero) .primary {
+  height: 100%;
+  letter-spacing: 0.012em;
+  margin-left: 6.1cqw;
+  gap: 3.37cqw;
+  font:
+    600 calc(0.65rem + 0.97cqw)/1 Barlow,
+    sans-serif;
+}
+:where(.zafoo-hero) .primary > a,
+:where(.zafoo-hero) .primary > button,
+:where(.zafoo-hero) .category-menu > button {
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+:where(.zafoo-hero) .primary > a:after,
+:where(.zafoo-hero) .primary > button:after,
+:where(.zafoo-hero) .category-menu > button:after {
+  content: '';
+  height: 0.28cqw;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.25s;
+}
+:where(.zafoo-hero) .primary [aria-current]:after,
+:where(.zafoo-hero) .primary > button:hover:after,
+:where(.zafoo-hero) .category-menu > button:hover:after,
+:where(.zafoo-hero) .category-menu > button[aria-expanded='true']:after {
+  transform: scaleX(1);
+}
+:where(.zafoo-hero) .category-menu {
+  height: 100%;
+  position: relative;
+}
+:where(.zafoo-hero) .category-menu > button {
+  gap: 0.38rem;
+}
+:where(.zafoo-hero) .category-menu > button .icon {
+  width: 0.8em;
+  height: 0.8em;
+  transition: transform 0.25s;
+  stroke-width: 2.3;
+}
+:where(.zafoo-hero) .category-menu > button[aria-expanded='true'] .icon {
+  transform: rotate(180deg);
+}
+:where(.zafoo-hero) #catalog {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + 0.7rem);
+  left: -1.6rem;
+  padding: 0.5rem;
+  width: 17.5rem;
+  max-height: calc(100dvh - var(--head) - 2rem);
+  overflow: auto;
+  background: #141416;
+  border: 1px solid var(--hair);
+  box-shadow: 0 18px 48px #0009;
+  animation: dropMenu 0.2s both;
+}
+@keyframes dropMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+:where(.zafoo-hero) #catalog button {
+  display: flex;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  gap: 0.8em;
+  justify-content: flex-start;
+  font:
+    700 1rem/1.3 DM,
+    sans-serif;
+}
+:where(.zafoo-hero) #catalog button:hover,
+:where(.zafoo-hero) #catalog button:focus-visible {
+  background: #ffffff10;
+}
+:where(.zafoo-hero) #catalog .kit {
+  width: 3.25rem;
+  flex: none;
+}
+:where(.zafoo-hero) .menu-toggle {
+  display: none;
+}
+:where(.zafoo-hero) .circle {
+  height: 3.15rem;
+  width: 3.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid #fff7;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s,
+    transform 0.25s;
+  flex-shrink: 0;
+}
+:where(.zafoo-hero) .circle:hover,
+:where(.zafoo-hero) .watch:hover .circle {
+  background: white;
+  color: #080808;
+  border-color: white;
+}
+:where(.zafoo-hero) .circle:active {
+  transform: scale(0.95);
+}
+:where(.zafoo-hero) .cta {
+  border-radius: 0.35em;
+  min-height: 2.5em;
+  padding-inline: 1.1em;
+  font:
+    700 1.2rem/1 Barlow,
+    Arial,
+    sans-serif;
+  background: var(--accent);
+  color: #050600;
+  transition:
+    background 0.2s,
+    color 0.2s;
+  white-space: nowrap;
+}
+:where(.zafoo-hero) .cta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26em;
+}
+:where(.zafoo-hero) .cta .icon {
+  width: 0.88em;
+  height: 0.88em;
+  stroke-width: 2.3;
+}
+:where(.zafoo-hero) .cta:hover {
+  background: #e3ff50;
+}
+:where(.zafoo-hero) .cta.sub-action {
+  background: #08080888;
+  color: white;
+  border: 2px solid;
+}
+:where(.zafoo-hero) .cta.sub-action:hover {
+  color: var(--accent);
+}
+:where(.zafoo-hero) .quote-btn {
+  min-height: calc(1rem + 1.84cqw);
+  width: calc(5rem + 8.6cqw);
+  font-size: calc(0.6rem + 0.97cqw);
+}
+
+/* Browser zoom shrinks the CSS viewport. Mix rem with fluid lengths so the
+   content can grow and the page can scroll when it needs more height. */
+:where(.zafoo-hero) .mainstage {
+  --room: max(16.25rem, 100svh - var(--head));
+  --viewer: min(45.3cqw, 10rem + 33cqw, 10.25rem + var(--room) * 0.65);
+  --viewer-left: calc(68.05cqw - var(--viewer) / 2);
+  --viewer-height: calc(var(--viewer) * 0.8917 + 3.1rem);
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  width: 100%;
+  margin-inline: auto;
+  min-height: max(min(51.75cqw, var(--room)), var(--viewer-height));
+}
+@media (min-width: 1024px) and (min-height: 600px) {
+  :where(.zafoo-hero) .mainstage {
+    --viewer-height: calc(var(--viewer) * 0.8917 + 4.25rem);
+  }
+}
+/* Animate the shared light color without tinting the copy, controls or product artwork. */
+:where(.zafoo-hero) .mainstage::after,
+:where(.zafoo-hero) .product-area::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  color: var(--kit-light);
+  transition: color 600ms ease-in-out;
+}
+:where(.zafoo-hero) .mainstage::after {
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(
+    ellipse 31% 59% at 64% 49%,
+    color-mix(in srgb, currentColor 44%, transparent),
+    color-mix(in srgb, currentColor 20%, transparent) 44%,
+    color-mix(in srgb, currentColor 4%, transparent) 79%,
+    transparent
+  );
+}
+:where(.zafoo-hero) .mainstage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      126deg,
+      transparent 34%,
+      #caff001d 34.05%,
+      #caff0024 35.8%,
+      transparent 35.85% 37.6%,
+      #caff0012 37.65%,
+      transparent 41%
+    ),
+    linear-gradient(
+      125deg,
+      transparent 75%,
+      #caff0035 75.05% 77.2%,
+      transparent 77.25% 79%,
+      #caff001f 79.05% 81%,
+      transparent 81.05%
+    );
+  mask-image:
+    radial-gradient(ellipse 17% 50% at 50% 8%, black, transparent),
+    radial-gradient(ellipse 21% 46% at 87% 50%, black, transparent);
+}
+:where(.zafoo-hero) .copy {
+  /* Keep at least 4% of the stage clear beside the kit, even on narrow laptops. */
+  --copy-left: clamp(2.5cqw, 6cqw - 2.14rem, 4.1cqw);
+  --copy-width: min(41.5cqw, 10rem + 26.95cqw, var(--viewer-left) - var(--copy-left) - 4cqw);
+  position: relative;
+  margin: 0 0 0 var(--copy-left);
+  padding-block: 0.8rem;
+  width: var(--copy-width);
+}
+:where(.zafoo-hero) .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.68em;
+  font:
+    400 1.76cqw/1 Campaign,
+    Impact,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  transform: skewX(-12deg);
+  color: var(--accent);
+}
+:where(.zafoo-hero) .copy .eyebrow {
+  font-family: Barlow, sans-serif;
+  font-weight: 600;
+  font-size: calc(var(--copy-width) * 0.0426);
+  line-height: 1.05;
+  letter-spacing: 0.115em;
+  transform: none;
+}
+:where(.zafoo-hero) .slashes,
+:where(.zafoo-hero) .production span::before {
+  content: '';
+  width: 2.1em;
+  height: 0.16em;
+  background: var(--accent);
+  transform: skewX(12deg);
+}
+:where(.zafoo-hero) h1 {
+  font:
+    800 calc(var(--copy-width) * 0.1277)/0.83 Barlow,
+    Impact,
+    sans-serif;
+  text-transform: uppercase;
+  margin: clamp(0.5rem, var(--room) * 0.06 - 1.8cqw, 1.3125rem) 0
+    clamp(0.75rem, var(--room) * 0.06 - 1.6cqw, 1.5rem) -0.125rem;
+  white-space: nowrap;
+}
+:where(.zafoo-hero) h1 span {
+  display: block;
+  width: fit-content;
+  letter-spacing: -0.014em;
+  word-spacing: 0.025em;
+}
+:where(.zafoo-hero) h1 span + span {
+  color: var(--accent);
+  font-size: 1.4em;
+  line-height: 0.82;
+  margin-top: min(0.4cqw, 0.375rem);
+}
+:where(.zafoo-hero) .intro {
+  font:
+    400 calc(var(--copy-width) * 0.0402)/1.32 DM,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.013em;
+  text-wrap: balance;
+}
+:where(.zafoo-hero) .production {
+  margin: clamp(0.875rem, var(--room) * 0.1 - 2.3cqw, 2.125rem) 0 0;
+  gap: min(0.85cqw, 0.75rem);
+}
+:where(.zafoo-hero) .process-photo {
+  position: relative;
+  border-radius: 0.6cqw;
+  overflow: hidden;
+  background: #161616 url(../hero/images/production.webp) 0 50% / 300% auto no-repeat;
+  box-shadow: inset 0 0 0 1.5px #fff5;
+}
+:where(.zafoo-hero) .steps section:nth-child(2) > .process-photo,
+:where(.zafoo-hero) .production li:nth-child(2) {
+  background-position-x: 50%;
+}
+:where(.zafoo-hero) .steps section:nth-child(3) > .process-photo,
+:where(.zafoo-hero) .production li:nth-child(3) {
+  background-position-x: 100%;
+}
+:where(.zafoo-hero) .production li {
+  height: clamp(6rem, var(--room) * 0.22, var(--copy-width) * 0.2575);
+}
+:where(.zafoo-hero) .production span {
+  display: flex;
+  align-items: center;
+  gap: 0.42em;
+  position: absolute;
+  inset: auto 1px 1px;
+  background: linear-gradient(transparent, #000d);
+  padding: 1.9em 0.6em 0.47em;
+  font:
+    700 calc(var(--copy-width) * 0.0361)/1.1 Barlow,
+    Arial,
+    sans-serif;
+  text-shadow: 0 1px 4px #000;
+}
+:where(.zafoo-hero) .copy .slashes,
+:where(.zafoo-hero) .production span::before {
+  transform: none;
+}
+:where(.zafoo-hero) .production span::before {
+  width: 1.15em;
+}
+:where(.zafoo-hero) .main-actions {
+  display: flex;
+  gap: min(1.2cqw, 1.125rem);
+  margin: clamp(1rem, var(--room) * 0.1 - 2.3cqw, 2rem) 0 0;
+}
+:where(.zafoo-hero) .main-actions .cta {
+  flex: 1;
+  font-size: calc(var(--copy-width) * 0.046);
+  min-height: max(2.5rem, var(--copy-width) * 0.1017);
+  padding: 0;
+}
+:where(.zafoo-hero) .main-actions .watch {
+  gap: 0.45em;
+}
+:where(.zafoo-hero) .watch .circle {
+  width: 1.27em;
+  height: 1.27em;
+  border: 2px solid;
+}
+:where(.zafoo-hero) .watch .icon {
+  width: 0.7em;
+  height: 0.7em;
+}
+
+/* Studio lighting and the product viewer */
+:where(.zafoo-hero) .product-area {
+  position: absolute;
+  left: var(--viewer-left);
+  width: var(--viewer);
+  height: min(100%, max(var(--viewer-height), var(--viewer) * 1.03));
+  isolation: isolate;
+}
+:where(.zafoo-hero) .product-area::before {
+  width: 124%;
+  height: 20%;
+  left: -19%;
+  bottom: -0.65cqw;
+  mask-image: linear-gradient(to right, transparent, #000 18% 81%, transparent);
+  background:
+    radial-gradient(
+      ellipse 28% 14% at 43% 60%,
+      color-mix(in srgb, currentColor 6%, black),
+      #000c 49%,
+      transparent 81%
+    ),
+    radial-gradient(ellipse 19% 5% at 67% 57%, color-mix(in srgb, currentColor 8%, #000a), transparent),
+    radial-gradient(
+      ellipse 48% 11% at 40% 50%,
+      color-mix(in srgb, currentColor 72%, white) 4%,
+      color-mix(in srgb, currentColor 58%, transparent) 32%,
+      transparent 95%
+    ),
+    radial-gradient(
+      ellipse 61% 73% at 42% 54%,
+      color-mix(in srgb, currentColor 65%, transparent),
+      color-mix(in srgb, currentColor 13%, transparent) 44%,
+      transparent 73%
+    );
+  filter: blur(3px);
+}
+/* Both pieces use a common square stage. Centers and heights are percentages
+   of the stage, so the original aspect ratios stay intact at every size. */
+:where(.zafoo-hero) .display-rig {
+  position: absolute;
+  left: 0;
+  top: 0;
+  aspect-ratio: 1;
+  width: 89.17%;
+}
+:where(.zafoo-hero) .product-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+  perspective: 1100px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Only the transparent buttons are clipped, leaving fabric and shadows intact.
+   The outlines follow the local image crops as the layers drift and tilt. */
+:where(.zafoo-hero) .turn-piece {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  clip-path: polygon(var(--outline));
+}
+:where(.zafoo-hero) .drift:has(.turn-piece:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+:where(.zafoo-hero) .upper .turn-piece {
+  --outline:
+    13% 6%, 50% 0, 88% 6%, 100% 17%, 100% 41%, 81% 45%, 77% 58%, 81% 100%, 18% 100%, 21% 46%, 0 41%, 0 18%;
+}
+:where(.zafoo-hero) .lower .turn-piece {
+  --outline: 15% 0, 89% 0, 100% 37%, 97% 100%, 64% 100%, 52% 55%, 35% 100%, 3% 100%, 0 46%;
+}
+:where(.zafoo-hero) [data-fit='court'] .upper .turn-piece {
+  --outline: 9% 5%, 50% 0, 92% 5%, 92% 21%, 100% 33%, 91% 59%, 97% 100%, 1% 100%, 8% 60%, 0 29%, 8% 19%;
+}
+:where(.zafoo-hero) [data-fit='court'] .lower .turn-piece {
+  --outline: 22% 0, 80% 0, 100% 99%, 0 99%;
+}
+:where(.zafoo-hero) :is([data-fit='hoodie'], [data-fit='varsity']) .upper .turn-piece {
+  --outline: 30% 0, 70% 0, 76% 16%, 93% 24%, 100% 57%, 98% 100%, 1% 100%, 0 60%, 8% 26%, 25% 17%;
+}
+:where(.zafoo-hero) :is([data-fit='hoodie'], [data-fit='varsity']) .lower .turn-piece {
+  --outline: 18% 0, 89% 0, 100% 25%, 98% 100%, 60% 100%, 52% 55%, 38% 59%, 42% 100%, 5% 100%, 0 55%;
+}
+:where(.zafoo-hero) .upper[data-view='side'] .turn-piece {
+  --outline: 0 16%, 39% 0, 88% 5%, 100% 20%, 100% 31%, 72% 64%, 79% 100%, 3% 100%;
+}
+:where(.zafoo-hero) .lower[data-view='side'] .turn-piece {
+  --outline: 16% 0, 86% 0, 100% 24%, 90% 99%, 0 98%, 0 39%;
+}
+:where(.zafoo-hero) .tilt,
+:where(.zafoo-hero) #product,
+:where(.zafoo-hero) .kit {
+  display: block;
+  position: relative;
+  flex: none;
+  aspect-ratio: 1;
+  width: 100%;
+  pointer-events: none;
+}
+:where(.zafoo-hero) .tilt {
+  transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+  transition: transform 0.36s ease-out;
+}
+:where(.zafoo-hero) .kit {
+  --x-top: 34%;
+  --y-top: 38%;
+  --h-top: 70%;
+  --r-top: -8deg;
+  --x-bottom: 72%;
+  --y-bottom: 65%;
+  --h-bottom: 65%;
+  --r-bottom: 11deg;
+  isolation: isolate;
+}
+:where(.zafoo-hero) .kit[data-fit='court'] {
+  --x-top: 30%;
+  --y-top: 41%;
+  --h-top: 76%;
+  --r-top: -8deg;
+  --x-bottom: 70%;
+  --y-bottom: 67%;
+  --h-bottom: 56%;
+  --r-bottom: 10deg;
+}
+:where(.zafoo-hero) .kit[data-fit='hoodie'] {
+  --x-top: 32%;
+  --y-top: 41%;
+  --h-top: 75%;
+  --r-top: -7deg;
+  --x-bottom: 74%;
+  --y-bottom: 58%;
+  --h-bottom: 79%;
+  --r-bottom: 10deg;
+}
+:where(.zafoo-hero) .kit[data-fit='varsity'] {
+  --x-top: 32%;
+  --y-top: 40%;
+  --h-top: 74%;
+  --r-top: -7deg;
+  --x-bottom: 75%;
+  --y-bottom: 58%;
+  --h-bottom: 78%;
+  --r-bottom: 10deg;
+}
+:where(.zafoo-hero) .kit[data-fit='venom'] {
+  --x-top: 34%;
+  --y-top: 38%;
+  --h-top: 69%;
+  --r-top: -8deg;
+  --x-bottom: 72%;
+  --y-bottom: 64%;
+  --h-bottom: 65%;
+  --r-bottom: 11deg;
+}
+:where(.zafoo-hero) .part[data-view='side'] {
+  --x-top: 33%;
+  --x-bottom: 69%;
+  --h-top: 73%;
+  --y-top: 40%;
+  --y-bottom: 62%;
+  --h-bottom: 70%;
+}
+:where(.zafoo-hero) .part {
+  display: block;
+  position: absolute;
+  aspect-ratio: var(--ratio);
+  transform-origin: 50% 50%;
+}
+:where(.zafoo-hero) .part.upper {
+  left: var(--x-top);
+  top: var(--y-top);
+  height: var(--h-top);
+  transform: translate(-50%, -50%) rotate(var(--r-top));
+  z-index: 2;
+}
+:where(.zafoo-hero) .part.lower {
+  left: var(--x-bottom);
+  top: var(--y-bottom);
+  height: var(--h-bottom);
+  transform: translate(-50%, -50%) rotate(var(--r-bottom));
+  z-index: 1;
+}
+:where(.zafoo-hero) .travel,
+:where(.zafoo-hero) .drift,
+:where(.zafoo-hero) .fabric {
+  position: absolute;
+  display: block;
+  inset: 0;
+}
+:where(.zafoo-hero) .travel {
+  transform-origin: 50% 50%;
+}
+:where(.zafoo-hero) .fabric {
+  overflow: hidden;
+  background-size: var(--zoom);
+  background-position: var(--position);
+  background-repeat: no-repeat;
+}
+:where(.zafoo-hero) .part[data-sheet='football'] .fabric {
+  background-image: url(../hero/images/football.webp);
+}
+:where(.zafoo-hero) .part[data-sheet='collection'] .fabric {
+  background-image: url(../hero/images/collection.webp);
+}
+:where(.zafoo-hero) .part[data-sheet='backs'] .fabric {
+  background-image: url(../hero/images/backs.webp);
+}
+:where(.zafoo-hero) .part[data-sheet='bottoms'] .fabric {
+  background-image: url(../hero/images/bottoms.webp);
+}
+:where(.zafoo-hero) .part[data-sheet='venom'] .fabric {
+  background-image: image-set(
+    url(../hero/images/venom.webp) type('image/webp'),
+    url(../hero/images/venom.png) type('image/png')
+  );
+}
+:where(.zafoo-hero) #product .kit {
+  position: absolute;
+  inset: 0;
+}
+/* Sizing for the featured pieces on the main stage. */
+:where(.zafoo-hero) #product .kit[data-fit='football'],
+:where(.zafoo-hero) #product .kit[data-fit='venom'] {
+  --h-top: 85%;
+  --x-top: 40.5%;
+  --y-top: 46.6%;
+  --x-bottom: 82%;
+  --y-bottom: 61%;
+  --h-bottom: 69%;
+}
+:where(.zafoo-hero) #product .kit[data-fit='court'] {
+  --h-top: 84%;
+  --x-top: 35%;
+  --y-top: 45%;
+  --x-bottom: 78%;
+}
+:where(.zafoo-hero) #product .kit:is([data-fit='hoodie'], [data-fit='varsity']) {
+  --h-top: 80%;
+  --x-top: 36%;
+  --y-top: 43%;
+  --x-bottom: 81%;
+}
+:where(.zafoo-hero) #product .part {
+  filter: drop-shadow(0 17px 15px #0009) drop-shadow(-2px 0px 2px #eaff8477);
+}
+:where(.zafoo-hero) #product .upper .drift {
+  animation: float-top 5.8s ease-in-out infinite;
+}
+:where(.zafoo-hero) #product .lower .drift {
+  animation: float-bottom 6.4s ease-in-out infinite;
+}
+@keyframes float-top {
+  0%,
+  100% {
+    transform: translateY(0.9%) rotate(0.4deg);
+  }
+  50% {
+    transform: translateY(-1.4%) rotate(-0.7deg);
+  }
+}
+@keyframes float-bottom {
+  0%,
+  100% {
+    transform: translateY(-1%) rotate(-0.5deg);
+  }
+  50% {
+    transform: translateY(1.4%) rotate(0.6deg);
+  }
+}
+.zafoo-hero.motion-paused #product .drift,
+.zafoo-hero:has(dialog[open]) #product .drift {
+  animation-play-state: paused;
+}
+:where(.zafoo-hero) .turn-kit {
+  z-index: 2;
+  min-height: 2.65rem;
+  gap: 0.5rem;
+  font:
+    700 0.98rem Barlow,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+  color: #f9f9fa;
+  text-shadow: 0 1px 6px #000;
+}
+:where(.zafoo-hero) .turn-kit .icon {
+  width: 1.55rem;
+  height: 1.55rem;
+  stroke-width: 1.65;
+  transition: transform 0.3s;
+}
+:where(.zafoo-hero) .turn-kit:hover .icon {
+  transform: rotate(-25deg);
+  color: var(--accent);
+}
+:where(.zafoo-hero) .marking {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+  opacity: 0.97;
+  filter: drop-shadow(1px 2px 1px #0006);
+}
+:where(.zafoo-hero) .marking .lettering {
+  font-family: Barlow, sans-serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+:where(.zafoo-hero) .viewer-actions {
+  position: absolute;
+  z-index: 3;
+  bottom: 0.375rem;
+  left: 40%;
+  transform: translateX(-50%);
+  gap: 1cqw;
+  white-space: nowrap;
+}
+:where(.zafoo-hero) .viewer-actions .circle {
+  width: clamp(2rem, 2.3cqw, 2.75rem);
+  height: clamp(2rem, 2.3cqw, 2.75rem);
+  border-color: #fffb;
+}
+:where(.zafoo-hero) .viewer-actions .circle .icon {
+  width: 55%;
+  height: 55%;
+}
+:where(.zafoo-hero) .viewer-actions .cycle .icon {
+  width: 43%;
+  height: 43%;
+}
+:where(.zafoo-hero) .prev .icon {
+  transform: rotate(180deg);
+}
+
+/* The circular timer and thumbnail share the same grid cell. */
+:where(.zafoo-hero) .shelf {
+  --rail-height: min(43cqw, 9rem + var(--room) * 0.65);
+  --diameter: min(var(--rail-height) * 0.149, var(--rail-height) * 0.188 - 0.9rem);
+  position: absolute;
+  right: 1.55cqw;
+  width: max(3.9rem, var(--rail-height) * 0.19);
+  height: var(--rail-height);
+  margin-top: 0;
+  padding: calc(var(--rail-height) * 0.03) 0;
+  background: linear-gradient(115deg, #171810a8, #070707ee 25%, #101010cc 55%, #050505e6);
+  border: 1.5px solid #ffffff66;
+  border-radius: calc(var(--rail-height) * 0.06);
+  box-shadow: inset 0 0 1.4cqw #fff1;
+}
+:where(.zafoo-hero) #thumbnails {
+  height: 100%;
+  display: grid;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+}
+:where(.zafoo-hero) .sample {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100%;
+  grid-template-rows: var(--diameter) auto;
+  align-content: center;
+  justify-items: center;
+  border-radius: 1.25cqw;
+  transition: color 0.2s;
+}
+:where(.zafoo-hero) .sample:is(:hover, [aria-pressed='true']) {
+  color: var(--accent);
+}
+:where(.zafoo-hero) .sample .kit {
+  width: var(--diameter);
+  grid-area: 1 / 1;
+  --x-top: 50%;
+  --y-top: 50%;
+  --h-top: 86%;
+  --r-top: 0deg;
+  transition: transform 0.25s;
+}
+:where(.zafoo-hero) .sample .kit[data-fit='football'] {
+  --h-top: 76%;
+}
+:where(.zafoo-hero) .sample[aria-pressed='true'] .kit {
+  transform: scale(0.91);
+}
+:where(.zafoo-hero) .sample:hover .kit {
+  transform: scale(1.035);
+}
+:where(.zafoo-hero) .sample .lower {
+  display: none;
+}
+:where(.zafoo-hero) .category {
+  font:
+    700 clamp(0.75rem, 0.4rem + var(--rail-height) * 0.021, var(--rail-height) * 0.036)/1.1 Barlow,
+    Arial,
+    sans-serif;
+}
+:where(.zafoo-hero) .progress {
+  visibility: hidden;
+  grid-area: 1 / 1;
+  width: var(--diameter);
+  height: var(--diameter);
+  border-radius: 50%;
+  transform: rotate(-90deg);
+  box-shadow: inset 0 0 0 calc(var(--diameter) * 0.031) #9eb900;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3.6;
+  stroke-dasharray: 100;
+}
+:where(.zafoo-hero) .sample[aria-pressed='true'] .progress {
+  visibility: visible;
+}
+/* Compact landscape, tablet and phone layouts */
+@media (max-width: 1420px) {
+  :where(.zafoo-hero) .intro br {
+    display: none;
+  }
+}
+@media (max-width: 1100px) {
+  :where(.zafoo-hero) .primary {
+    font-size: calc(0.6rem + 0.9cqw);
+    gap: 2cqw;
+    margin-left: 4cqw;
+  }
+  :where(.zafoo-hero) .quote-btn {
+    min-height: 2.24rem;
+    font-size: calc(0.56rem + 0.86cqw);
+  }
+  :where(.zafoo-hero) .turn-kit {
+    font-size: 0.84rem;
+  }
+}
+/* At high desktop zoom the kit takes more of the row. Keep the type
+   readable within the remaining column until the layout stacks. */
+@media (min-width: 841px) and (max-width: 1023px) and (orientation: landscape) and (pointer: fine) {
+  :where(.zafoo-hero) h1 {
+    font-size: calc(var(--copy-width) * 0.14);
+  }
+  :where(.zafoo-hero) h1 span {
+    transform-origin: left;
+    scale: 0.91 1;
+  }
+  :where(.zafoo-hero) .intro {
+    font-size: max(1rem, var(--copy-width) * 0.0402);
+  }
+  :where(.zafoo-hero) .main-actions .cta {
+    font-size: max(1.075rem, var(--copy-width) * 0.046);
+  }
+}
+@media (max-width: 840px) {
+  :where(.zafoo-hero) .topbar {
+    padding-inline: var(--gutter);
+  }
+  :where(.zafoo-hero) .wordmark img {
+    width: clamp(2rem, 8cqw, 2.9rem);
+  }
+  :where(.zafoo-hero) .wordmark {
+    gap: 1.6cqw;
+  }
+  :where(.zafoo-hero) .brand {
+    font-size: clamp(0.82rem, 4cqw, 1.45rem);
+    transform: skewX(-20deg) scaleX(1.32);
+  }
+  :where(.zafoo-hero) .header-actions {
+    gap: 2.3cqw;
+  }
+  :where(.zafoo-hero) .quote-btn {
+    font-size: clamp(0.8rem, 3.6cqw, 1.1rem);
+    width: auto;
+    padding: 0 0.7em;
+  }
+  :where(.zafoo-hero) .menu-toggle {
+    display: inline-flex;
+    width: 2.5rem;
+    height: 2.75rem;
+    margin-right: -0.5rem;
+  }
+  :where(.zafoo-hero) .menu-toggle .icon {
+    width: 1.54rem;
+    height: 1.54rem;
+  }
+  :where(.zafoo-hero) .primary {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: auto;
+    top: 100%;
+    padding: 0.75rem var(--gutter) 1.4rem;
+    gap: 0;
+    background: #101012;
+    box-shadow: 0 20px 50px #0009;
+    max-height: calc(100dvh - var(--head));
+    overflow-y: auto;
+  }
+  :where(.zafoo-hero) .category-menu {
+    height: auto;
+  }
+  :where(.zafoo-hero) .primary.open {
+    display: block;
+    animation: dropMenu 0.2s;
+  }
+  :where(.zafoo-hero) .primary > a,
+  :where(.zafoo-hero) .primary > button,
+  :where(.zafoo-hero) .category-menu > button {
+    width: 100%;
+    height: 3.3rem;
+    font-size: 1.2rem;
+    border-bottom: 1px solid #ffffff17;
+    justify-content: space-between;
+  }
+  :where(.zafoo-hero) .primary > a:after,
+  :where(.zafoo-hero) .primary > button:after,
+  :where(.zafoo-hero) .category-menu > button:after {
+    display: none;
+  }
+  :where(.zafoo-hero) #catalog {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-height: none;
+    box-shadow: none;
+    border: none;
+  }
+  :where(.zafoo-hero) #catalog button {
+    padding-block: 0.2rem;
+  }
+}
+
+@media (min-width: 560px) and (max-height: 480px) and (pointer: coarse) {
+  :where(.zafoo-hero) .mainstage {
+    --viewer: min(44.3cqw, var(--room) * 0.91);
+    --viewer-height: calc(var(--viewer) * 0.86 + 2.4rem);
+  }
+  :where(.zafoo-hero) .copy {
+    padding-block: 0;
+  }
+  :where(.zafoo-hero) .production li {
+    height: min(11cqw, var(--room) * 0.22);
+  }
+  :where(.zafoo-hero) .shelf {
+    --rail-height: min(42.5cqw, var(--room) * 0.82);
+  }
+  :where(.zafoo-hero) .turn-kit {
+    min-height: 2rem;
+  }
+  :where(.zafoo-hero) .display-rig {
+    width: 86%;
+    left: 1.5%;
+  }
+}
+@media (min-width: 560px) and (max-width: 700px) and (orientation: landscape) and (pointer: coarse) {
+  :where(.zafoo-hero) .display-rig {
+    width: min(86%, 100% - 3rem);
+    left: 1rem;
+  }
+  :where(.zafoo-hero) .shelf {
+    right: 0.8cqw;
+    width: 3.65rem;
+  }
+  :where(.zafoo-hero) .viewer-actions {
+    left: 45%;
+  }
+}
+/* Stack the copy above a shared product and category row. Both fit the row's
+   remaining height, with enough space for touch controls on short phones. */
+@media (max-width: 1200px) and (orientation: portrait),
+  (max-width: 559px),
+  (max-width: 840px) and (pointer: fine) {
+  :where(.zafoo-hero) .showcase {
+    min-height: min(100svh, var(--head) + 190vw);
+  }
+  :where(.zafoo-hero) .mainstage {
+    display: grid;
+    width: min(100%, max(20rem, var(--room) * 0.64), 48rem);
+    min-height: auto;
+    grid-template-columns: 78% 19.5%;
+    grid-template-rows: auto minmax(15.5rem, 1fr);
+    justify-content: center;
+    padding-bottom: min(2vw, 1rem);
+  }
+  :where(.zafoo-hero) .mainstage::after {
+    background: radial-gradient(
+      ellipse 64% 36% at 41% 76%,
+      color-mix(in srgb, currentColor 35%, transparent),
+      color-mix(in srgb, currentColor 6%, transparent) 69%,
+      transparent
+    );
+  }
+  :where(.zafoo-hero) .mainstage::before {
+    top: 45%;
+  }
+  :where(.zafoo-hero) .copy {
+    --copy-width: 92cqw;
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin: 0 0 3.2cqw;
+    padding-block: 4cqw 0;
+  }
+  :where(.zafoo-hero) .copy .eyebrow {
+    font-size: 4cqw;
+    line-height: 1;
+  }
+  :where(.zafoo-hero) h1 {
+    font-size: 11.2cqw;
+    margin: 1.75cqw 0 0.9cqw -0.3cqw;
+  }
+  :where(.zafoo-hero) h1 span + span {
+    margin-top: 0.7cqw;
+  }
+  :where(.zafoo-hero) .intro {
+    font-size: 3.7cqw;
+    line-height: 1.28;
+  }
+  :where(.zafoo-hero) .production {
+    margin: 3.4cqw 0 0;
+    gap: 1.5cqw;
+  }
+  :where(.zafoo-hero) .production li {
+    height: 21cqw;
+    border-radius: 1.35cqw;
+  }
+  :where(.zafoo-hero) .production span {
+    font-size: 3.6cqw;
+    gap: 0.32em;
+    padding: 1.3em 0.4em 0.48em;
+  }
+  :where(.zafoo-hero) .production span::before {
+    width: 0.9em;
+  }
+  :where(.zafoo-hero) .main-actions {
+    gap: 2.4cqw;
+    margin: 2.5cqw 0 0;
+  }
+  :where(.zafoo-hero) .main-actions .cta {
+    min-height: max(2.65rem, 10cqw);
+    font-size: 4.28cqw;
+  }
+  :where(.zafoo-hero) .product-area,
+  :where(.zafoo-hero) .shelf {
+    position: relative;
+    left: auto;
+    right: auto;
+    align-self: stretch;
+    width: auto;
+    height: auto;
+    container-type: size;
+  }
+  :where(.zafoo-hero) .display-rig {
+    width: min(84%, 77cqh, 100cqh - 4.5rem);
+    left: 49%;
+    top: 42%;
+    transform: translate(-50%, -50%);
+  }
+  :where(.zafoo-hero) .product-area::before {
+    bottom: max(8%, 3rem - 8cqh);
+    width: 125%;
+    left: -12%;
+  }
+  :where(.zafoo-hero) .viewer-actions {
+    left: 50%;
+    gap: 2cqw;
+    bottom: 1%;
+  }
+  :where(.zafoo-hero) .viewer-actions .circle {
+    width: clamp(2.3rem, 14cqw, 3.1rem);
+    height: clamp(2.3rem, 14cqw, 3.1rem);
+  }
+  :where(.zafoo-hero) .turn-kit {
+    font-size: clamp(0.84rem, 5cqw, 1.18rem);
+    gap: 0.3rem;
+  }
+  :where(.zafoo-hero) .shelf {
+    --diameter: min(77cqw, 15cqh, 20cqh - 0.95rem);
+    padding: 1.5cqw 0;
+    border-radius: 6cqw;
+    margin: 0;
+  }
+  :where(.zafoo-hero) .category {
+    font-size: clamp(0.74rem, 19cqw, 3.45cqh);
+  }
+}
+@media (max-width: 840px) and (orientation: landscape) and (pointer: fine) {
+  :where(.zafoo-hero) .mainstage {
+    width: min(100%, 42rem);
+    grid-template-rows: auto minmax(88cqw, 1fr);
+  }
+}
+@media (max-width: 1200px) and (orientation: portrait) and (min-aspect-ratio: 1/2) {
+  :where(.zafoo-hero) .copy {
+    padding-top: 2.2cqw;
+    margin-bottom: 2cqw;
+  }
+  :where(.zafoo-hero) h1 {
+    font-size: 10.6cqw;
+    margin-block: 1.3cqw 0.6cqw;
+  }
+  :where(.zafoo-hero) .production {
+    margin-top: 2.2cqw;
+  }
+  :where(.zafoo-hero) .production li {
+    height: 16cqw;
+  }
+}
+/* Information, quote and reel dialogs */
+body:has(.zafoo-hero dialog[open]) {
+  overflow: hidden;
+}
+:where(.zafoo-hero) dialog {
+  margin: auto;
+  --indent: clamp(1.5rem, 3.7vw, 3.9rem);
+  padding: 0;
+  color: white;
+  background: #121214;
+  width: min(94vw, 58.5rem);
+  max-width: 100%;
+  max-height: 94dvh;
+  border: 1px solid #ffffff20;
+  box-shadow: 0 25px 100px #000a;
+  overscroll-behavior: contain;
+}
+:where(.zafoo-hero) dialog[open] {
+  animation: pop 0.25s cubic-bezier(0.2, 0.8, 0.18, 1);
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.984);
+  }
+}
+:where(.zafoo-hero) dialog::backdrop {
+  background: #030306c9;
+  backdrop-filter: blur(9px);
+}
+:where(.zafoo-hero) .close {
+  position: absolute;
+  right: 1.1rem;
+  top: 1.1rem;
+  background: #111115b0;
+  height: 2.5rem;
+  width: 2.5rem;
+  z-index: 5;
+  border-color: #fff4;
+}
+:where(.zafoo-hero) .close .icon {
+  width: 1.07rem;
+  height: 1.07rem;
+}
+:where(.zafoo-hero) .content {
+  padding: var(--indent);
+  align-self: center;
+}
+:where(.zafoo-hero) .content .eyebrow,
+:where(.zafoo-hero) .film-copy .eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  padding-right: 1rem;
+}
+:where(.zafoo-hero) h2 {
+  font:
+    400 clamp(2.7rem, 4.3vw, 4.18rem)/0.98 Campaign,
+    Impact,
+    sans-serif;
+  transform: skewX(-9deg);
+  width: fit-content;
+  margin: 0.28em 0 0.44em;
+  letter-spacing: 0.008em;
+  -webkit-text-stroke: 0.014em;
+}
+:where(.zafoo-hero) .description,
+:where(.zafoo-hero) .steps p {
+  font-size: 1rem;
+  line-height: 1.63;
+  color: #ceced3;
+}
+:where(.zafoo-hero) .description + .description {
+  margin-top: 1rem;
+}
+:where(.zafoo-hero) label {
+  font-weight: 700;
+  font-size: 0.935rem;
+}
+:where(.zafoo-hero) .pair {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 1rem;
+}
+:where(.zafoo-hero) label {
+  display: block;
+}
+:where(.zafoo-hero) input,
+:where(.zafoo-hero) textarea {
+  width: 100%;
+  display: block;
+  padding: 0.78rem 0.82rem;
+  margin-top: 0.42rem;
+  line-height: 1.35;
+  background: #202023;
+  border: 1px solid #3f3f44;
+  border-radius: 3px;
+  font-size: 1rem;
+  font-weight: 400;
+  min-width: 0;
+}
+:where(.zafoo-hero) input::placeholder,
+:where(.zafoo-hero) textarea::placeholder {
+  color: #a0a0a8;
+}
+:where(.zafoo-hero) textarea {
+  resize: vertical;
+  min-height: 5rem;
+}
+:where(.zafoo-hero) .actions {
+  margin-top: 1.95rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+:where(.zafoo-hero) .actions .cta {
+  min-height: 3.1rem;
+  font-size: 1.075rem;
+  white-space: nowrap;
+  padding-inline: 1.7rem;
+}
+:where(.zafoo-hero) .text-btn {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  font-weight: 700;
+  border-bottom: 1px solid #fff8;
+  transition: border-color 0.2s;
+}
+:where(.zafoo-hero) .text-btn:hover {
+  border-color: var(--accent);
+}
+:where(.zafoo-hero) dialog:is([data-page='about'], [data-page='process'], [data-page='quote']) {
+  width: min(92vw, 37rem);
+}
+:where(.zafoo-hero) .info .actions {
+  gap: 0.7rem;
+}
+:where(.zafoo-hero) .steps {
+  display: grid;
+  gap: 1.3rem;
+  margin-top: 1.75rem;
+}
+:where(.zafoo-hero) .steps section {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+:where(.zafoo-hero) .steps .process-photo {
+  flex: 0 0 clamp(3rem, 15vw, 6rem);
+  aspect-ratio: 1;
+  border-radius: 0.5rem;
+}
+:where(.zafoo-hero) .steps h3 {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.18rem;
+}
+:where(.zafoo-hero) .steps p {
+  line-height: 1.45;
+}
+:where(.zafoo-hero) #quote {
+  padding-block: clamp(1.65rem, 4.3svh, 3rem);
+}
+:where(.zafoo-hero) #quote h2 {
+  margin-bottom: 0.26em;
+}
+:where(.zafoo-hero) .fields {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+:where(.zafoo-hero) .fields .pair {
+  grid-template-columns: minmax(0, 2fr) minmax(5.3rem, 1fr);
+}
+:where(.zafoo-hero) .pair > label {
+  min-width: 0;
+}
+:where(.zafoo-hero) .optional {
+  font-size: 0.82rem;
+  color: #bbbcc1;
+  font-weight: 400;
+  margin-left: 0.45rem;
+}
+:where(.zafoo-hero) .notice {
+  flex: 1;
+  min-width: 9rem;
+  color: #c3c3ca;
+  font-size: 0.855rem;
+  line-height: 1.4;
+}
+:where(.zafoo-hero) #quote .actions {
+  margin-top: 1.3rem;
+}
+:where(.zafoo-hero) #copyStatus {
+  font-size: 0.9rem;
+  color: #dedee3;
+  margin-top: 0.7rem;
+}
+/* Product reel */
+:where(.zafoo-hero) dialog[data-page='reel'] {
+  width: min(95vw, 74rem);
+  background: #09090a;
+}
+:where(.zafoo-hero) .film {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, transparent 56%, #070707 98%),
+    var(--arena) center/cover;
+}
+:where(.zafoo-hero) .scene {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  aspect-ratio: 16/9;
+  align-items: center;
+  padding: 3% 5% 8% 7%;
+  overflow: hidden;
+}
+:where(.zafoo-hero) .film-piece {
+  filter: drop-shadow(2px 10px 13px #0008);
+}
+:where(.zafoo-hero) .film-copy {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 5px 10px #0006;
+}
+:where(.zafoo-hero) .film-copy h2 {
+  font-size: clamp(3.2rem, 6.4vw, 6rem);
+  margin-bottom: 0;
+  line-height: 0.92;
+}
+:where(.zafoo-hero) .transport {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  inset: auto 4% 4%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.3rem;
+}
+:where(.zafoo-hero) .transport .circle {
+  width: 2.7rem;
+  height: 2.7rem;
+}
+:where(.zafoo-hero) .chapters {
+  flex: 1;
+  display: flex;
+  gap: 0.4rem;
+}
+:where(.zafoo-hero) .chapters button {
+  flex: 1;
+  height: 2.4rem;
+}
+:where(.zafoo-hero) .chapters span {
+  display: block;
+  height: 0.26rem;
+  width: 100%;
+  background: linear-gradient(to right, var(--accent) var(--pct, 0%), #ffffff66 var(--pct, 0%));
+}
+@media (max-width: 720px) {
+  :where(.zafoo-hero) dialog {
+    width: 94vw;
+    max-height: 95dvh;
+    --indent: 1.55rem;
+  }
+  :where(.zafoo-hero) .content .eyebrow {
+    font-size: 0.75rem;
+  }
+  :where(.zafoo-hero) input,
+  :where(.zafoo-hero) textarea {
+    padding: 0.65rem 0.6rem;
+  }
+  :where(.zafoo-hero) .close {
+    width: 2.25rem;
+    height: 2.25rem;
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+  :where(.zafoo-hero) .actions,
+  :where(.zafoo-hero) .info .actions {
+    gap: 0.9rem;
+  }
+  :where(.zafoo-hero) .actions .cta {
+    font-size: 1rem;
+    padding-inline: 1.2rem;
+    min-height: 2.9rem;
+  }
+  :where(.zafoo-hero) .scene {
+    aspect-ratio: auto;
+    min-height: 70svh;
+    display: flex;
+    flex-direction: column;
+    padding: 2.3rem 1.3rem 4.9rem;
+    justify-content: center;
+    gap: 1rem;
+  }
+  :where(.zafoo-hero) .film-copy {
+    text-align: center;
+  }
+  :where(.zafoo-hero) .film-copy h2 {
+    font-size: clamp(2.8rem, 11vw, 4.2rem);
+    margin-inline: auto;
+  }
+  :where(.zafoo-hero) .film-copy .eyebrow {
+    justify-content: center;
+    padding: 0;
+  }
+  :where(.zafoo-hero) .film-piece {
+    width: min(64vw, 35svh);
+  }
+  :where(.zafoo-hero) .transport {
+    gap: 0.65rem;
+  }
+  :where(.zafoo-hero) .transport .text-btn {
+    font-size: 0.87rem;
+  }
+}
+@media (max-width: 510px) {
+  :where(.zafoo-hero) .fields .pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+}
+@media (max-width: 370px) {
+  :where(.zafoo-hero) .content {
+    padding-inline: 1.1rem;
+  }
+  :where(.zafoo-hero) .actions,
+  :where(.zafoo-hero) .info .actions {
+    gap: 0.7rem;
+  }
+  :where(.zafoo-hero) .actions .cta {
+    padding-inline: 1rem;
+  }
+}
+/* Hero annotations. The lines are drawn in the stage's coordinate system,
+   separate from the two independently moving pieces of the uniform. */
+:where(.zafoo-hero) .register {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+:where(.zafoo-hero) #kitDetails,
+:where(.zafoo-hero) .detail,
+:where(.zafoo-hero) .leader {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+:where(.zafoo-hero) #kitDetails {
+  z-index: 3;
+  isolation: isolate;
+  color: #fff;
+}
+:where(.zafoo-hero) #kitDetails .detail {
+  transition: opacity 0.22s;
+}
+:where(.zafoo-hero) .leader {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+:where(.zafoo-hero) .leader path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.94);
+  stroke-width: 1.45;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 2px #0009);
+}
+:where(.zafoo-hero) .spot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.875rem;
+  height: 2.875rem;
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: manipulation;
+  z-index: 2;
+  cursor: zoom-in;
+}
+:where(.zafoo-hero) .beacon,
+:where(.zafoo-hero) .beacon::before,
+:where(.zafoo-hero) .beacon::after {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+:where(.zafoo-hero) .beacon {
+  width: 0.9rem;
+  height: 0.9rem;
+  background: var(--accent);
+  border: 2px solid #fff;
+  box-shadow:
+    0 0 0 4px #1117,
+    0 0 12px #cefa0065;
+  transition: transform 0.25s;
+}
+:where(.zafoo-hero) .beacon::before {
+  content: '';
+  inset: -0.44rem;
+  border: 1px solid #fffb;
+}
+:where(.zafoo-hero) .beacon::after {
+  content: '';
+  inset: -0.5rem;
+  border: 1px solid white;
+  animation: echo 3.8s ease-out 1.6s infinite;
+}
+:where(.zafoo-hero) .lower .beacon::after {
+  animation-delay: 2.3s;
+}
+@keyframes echo {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.77);
+  }
+  44%,
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+:where(.zafoo-hero) .spot:is(:hover, :focus-visible) .beacon {
+  transform: scale(1.22);
+}
+:where(.zafoo-hero) .spot:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 0;
+}
+:where(.zafoo-hero) .feature-copy {
+  position: absolute;
+  width: max-content;
+  min-width: 7.4rem;
+  white-space: nowrap;
+  color: #fff;
+  text-shadow:
+    0 2px 4px #000,
+    0 1px 12px #000b;
+  cursor: zoom-in;
+  pointer-events: auto;
+  padding: 0.25rem 0.12rem 0.55rem;
+  user-select: none;
+}
+:where(.zafoo-hero) .lower .feature-copy {
+  text-align: right;
+}
+:where(.zafoo-hero) .feature-title {
+  font:
+    600 clamp(1.18rem, 1.55vw, 1.72rem)/1.07 Barlow,
+    sans-serif;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+:where(.zafoo-hero) .feature-line {
+  font:
+    400 clamp(0.875rem, 1.02vw, 1.08rem)/1.3 DM,
+    Arial,
+    sans-serif;
+  color: #f2f2f3;
+  margin-top: 0.2rem;
+}
+:where(.zafoo-hero) .detail.arrive .leader path {
+  stroke-dasharray: 1;
+  animation: trace 0.56s cubic-bezier(0.36, 0.05, 0.23, 1) calc(var(--delay) + 120ms) backwards;
+}
+:where(.zafoo-hero) .detail.arrive .beacon {
+  animation: pin-in 0.36s cubic-bezier(0.2, 0.9, 0.4, 1.36) var(--delay) backwards;
+}
+:where(.zafoo-hero) .detail.arrive .feature-copy {
+  animation: legend-in 0.42s ease-out calc(var(--delay) + 490ms) backwards;
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pin-in {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+@keyframes legend-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+}
+:where(.zafoo-hero) #kitDetails.inspecting .detail:not(.expanded) {
+  opacity: 0.48;
+}
+:where(.zafoo-hero) .detail.expanded {
+  z-index: 4;
+}
+:where(.zafoo-hero) #kitDetails .expanded .feature-copy {
+  cursor: zoom-out;
+}
+:where(.zafoo-hero) .detail.expanded .beacon {
+  visibility: hidden;
+}
+:where(.zafoo-hero) .is-inspecting #product .drift,
+.zafoo-hero.motion-paused .beacon::after,
+.zafoo-hero:has(dialog[open]) .beacon::after {
+  animation-play-state: paused;
+}
+:where(.zafoo-hero) .lens {
+  display: none;
+}
+:where(.zafoo-hero) .expanded .spot {
+  cursor: zoom-out;
+}
+:where(.zafoo-hero) .expanded .lens {
+  display: block;
+  position: absolute;
+  width: clamp(7rem, 9vw, 10rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  pointer-events: auto;
+  background: #111114;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 5px #0a09097a,
+    0 12px 30px #000b;
+  animation: zoom-in 0.28s cubic-bezier(0.21, 0.83, 0.27, 1) backwards;
+}
+:where(.zafoo-hero) .lens .part {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 610%;
+  width: auto;
+  z-index: 0;
+  pointer-events: none;
+}
+:where(.zafoo-hero) .lens .part.lower {
+  height: 520%;
+}
+:where(.zafoo-hero) .expanded .spot::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  transform: translate(clamp(2.5rem, 3.2vw, 3.6rem), clamp(-3.6rem, -3.2vw, -2.5rem));
+  border: 1px solid #fff;
+  background:
+    linear-gradient(45deg, transparent 43%, white 44% 56%, transparent 57%) center/43% 43% no-repeat,
+    linear-gradient(-45deg, transparent 43%, white 44% 56%, transparent 57%) center/43% 43% no-repeat,
+    #18181c;
+  box-shadow: 0 2px 10px #000a;
+}
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.38);
+  }
+}
+@media (min-width: 1024px) and (max-width: 1199px) and (min-height: 600px) {
+  :where(.zafoo-hero) .feature-copy {
+    min-width: 6.2rem;
+  }
+  :where(.zafoo-hero) .feature-line {
+    font-size: 0.82rem;
+  }
+}
+@media (max-width: 1023px), (max-height: 599px), (max-width: 1200px) and (orientation: portrait) {
+  :where(.zafoo-hero) .feature-copy,
+  :where(.zafoo-hero) .leader {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  :where(.zafoo-hero) #kitDetails .detail.expanded .leader {
+    visibility: visible;
+  }
+  :where(.zafoo-hero) .feature-copy {
+    min-width: 0;
+    background: #0e0e11f5;
+    box-shadow: 0 5px 12px #0005;
+    text-align: left;
+    padding: 0.55rem 0.7rem 0.5rem;
+  }
+  :where(.zafoo-hero) .feature-title {
+    font-size: 1.02rem;
+  }
+  :where(.zafoo-hero) .feature-line {
+    font-size: 0.8125rem;
+  }
+  :where(.zafoo-hero) .detail.expanded .feature-copy {
+    visibility: visible;
+    pointer-events: auto;
+  }
+  :where(.zafoo-hero) #kitDetails .expanded .feature-copy {
+    animation: legend-in 0.25s ease-out both;
+  }
+  :where(.zafoo-hero) #kitDetails .expanded path {
+    stroke-dasharray: 1;
+    animation: trace 0.27s ease-out both;
+  }
+  :where(.zafoo-hero) .expanded .lens {
+    width: clamp(4.35rem, 18vw, 6rem);
+  }
+  :where(.zafoo-hero) .expanded .spot::after {
+    transform: translate(1.63rem, -1.63rem);
+    width: 1.24rem;
+    height: 1.24rem;
+  }
+  :where(.zafoo-hero) .beacon {
+    width: 1.16rem;
+    height: 1.16rem;
+    border-width: 1.5px;
+    background:
+      linear-gradient(black, black) center/.55rem 1.5px no-repeat,
+      linear-gradient(black, black) center/1.5px 0.55rem no-repeat,
+      var(--accent);
+  }
+  :where(.zafoo-hero) .beacon::before {
+    inset: -0.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.zafoo-hero) *,
+  :where(.zafoo-hero) *:before,
+  :where(.zafoo-hero) *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keep the two additional full-size sheets off the opening slide. */
+.zafoo-hero :is(.sample, #catalog) [data-sheet='collection'] .fabric {
+  background-image: url(../hero/images/collection-thumb.webp);
+}
+.zafoo-hero :is(.sample, #catalog) [data-sheet='venom'] .fabric {
+  background-image: url(../hero/images/venom-thumb.webp);
+}

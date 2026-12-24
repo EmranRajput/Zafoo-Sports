@@ -1,0 +1,7 @@
+@import 'tailwindcss' source(none);
+@import './hero.css';
+
+@source '../views';
+@source not '../views/welcome.blade.php';
+@source '../js';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
