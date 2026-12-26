@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 60">
+  <rect width="90" height="60" fill="#039"/>
+  <defs>
+    <path id="star" fill="#fc0" d="M0 -3.333 0.748 -1.03 3.17 -1.03 1.211 0.393 1.959 2.696 0 1.273 -1.959 2.696 -1.211 0.393 -3.17 -1.03 -0.748 -1.03Z"/>
+  </defs>
+  <use href="#star" x="45" y="10"/>
+  <use href="#star" x="55" y="12.679"/>
+  <use href="#star" x="62.321" y="20"/>
+  <use href="#star" x="65" y="30"/>
+  <use href="#star" x="62.321" y="40"/>
+  <use href="#star" x="55" y="47.321"/>
+  <use href="#star" x="45" y="50"/>
+  <use href="#star" x="35" y="47.321"/>
+  <use href="#star" x="27.679" y="40"/>
+  <use href="#star" x="25" y="30"/>
+  <use href="#star" x="27.679" y="20"/>
+  <use href="#star" x="35" y="12.679"/>
+</svg>

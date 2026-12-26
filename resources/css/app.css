@@ -4,9 +4,33 @@
 @import './portfolio.css';
 @import './home.css';
 @import './why-zafoo.css';
+@import './apparel-manufacturers.css';
+@import './why-us.css';
+@import './faq.css';
 @import './design-gallery.css';
+@import './custom-services.css';
+@import './products.css';
+@import './product-viewer.css';
 
 @source '../views';
 @source not '../views/welcome.blade.php';
 @source '../js';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+/* Shared by the home page, catalog, product viewer and service pages. */
+.zafoo-hero {
+  --ink: #0a0b09;
+  --copy: #414540;
+  --muted: #525653;
+  --accent: #cefa00;
+  --accent-hover: #e3ff50;
+  --accent-soft: color-mix(in srgb, var(--accent) 18%, white);
+  --surface-soft: #f5f6f4;
+  --line: #dfe2dc;
+  --field-line: #81867f;
+}
+
+.zafoo-hero mark {
+  background: var(--accent);
+  color: var(--ink);
+}

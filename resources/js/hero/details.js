@@ -2,8 +2,9 @@
 // Every view has one upper and one lower feature. Only visible design details
 // are listed here. No unverified fibre content or performance claims.
 const detail = (x, y, title, line) => ({ x, y, title, line });
-const features = {
+export const features = {
   football: {
+    side: [detail(48, 31, 'Sleeve bands', 'Red between two white stripes'), detail(33, 22, 'Paw crest', 'Above the hip pad')],
     front: [
       detail(19, 31, 'Mesh fabric', 'Perforated chest panel'),
       detail(76, 78, 'Knee padding', 'Contoured panels'),
@@ -14,6 +15,7 @@ const features = {
     ],
   },
   court: {
+    side: [detail(54, 32, 'Armhole trim', 'Yellow binding'), detail(57, 48, 'Arrow graphic', 'Centered on the side stripe')],
     front: [
       detail(28, 13, 'Contrast trim', 'Scoop neckline'),
       detail(82, 49, 'Side graphics', 'Matching motifs'),
@@ -24,6 +26,7 @@ const features = {
     ],
   },
   hoodie: {
+    side: [detail(62, 46, 'Sleeve print', 'Red and black slashes'), detail(45, 16, 'Pocket opening', 'Black edging')],
     front: [
       detail(43, 14, 'Hood lining', 'Repeating crest'),
       detail(80, 52, 'Leg graphics', 'Matching slashes'),
@@ -31,6 +34,7 @@ const features = {
     back: [detail(50, 17, 'Paneled hood', 'Center seam'), detail(79, 95, 'Ankle cuffs', 'Tapered leg')],
   },
   varsity: {
+    side: [detail(57, 36, 'Sleeve patch', 'White wing emblem'), detail(54, 54, 'Track stripes', 'Twin white lines on red')],
     front: [detail(10, 39, 'Sleeve crest', 'Team emblem'), detail(73, 22, 'Monogram', 'Team initial')],
     back: [
       detail(46, 7, 'Striped collar', 'Ribbed trim'),
@@ -54,6 +58,7 @@ export function createDetails({ root, $, $$, reduced, on, signal, panel, stopFor
   const detailPoints = [];
   let activePoint = null,
     trackingFrame = 0,
+    lastUpdate = 0,
     settleUntil = 0;
   const rig = $('.display-rig');
   function setDetailFocus(point) {
@@ -72,6 +77,12 @@ export function createDetails({ root, $, $$, reduced, on, signal, panel, stopFor
       const { node, button, zoom, info, part } = point;
       const crop = part.cloneNode(true);
       $$('.register, .turn-piece', crop).forEach((el) => el.remove());
+      // The lens uses the original sheet, even for the lightweight opening kit.
+      const fabric = $('.fabric', crop);
+      if (fabric.firstElementChild) {
+        fabric.replaceChildren();
+        fabric.style.removeProperty('background-image');
+      }
       crop.style.transformOrigin = info.x + '% ' + info.y + '%';
       crop.style.transform = 'translate(-' + info.x + '%,-' + info.y + '%)';
       zoom.replaceChildren(crop);
@@ -81,11 +92,12 @@ export function createDetails({ root, $, $$, reduced, on, signal, panel, stopFor
     positionDetails();
   }
   function updateDetails(kit, animate, turning) {
+    const initial = !detailPoints.length;
     activePoint = null;
     rig.classList.remove('is-inspecting');
     detailsLayer.classList.remove('inspecting');
     // Discard any annotations from a Livewire snapshot on the initial mount.
-    if (!detailPoints.length) detailsLayer.replaceChildren();
+    if (initial) detailsLayer.replaceChildren();
     ['upper', 'lower'].forEach((side, n) => {
       const part = $('.' + side, kit);
       const previous = detailPoints[n];
@@ -128,10 +140,15 @@ export function createDetails({ root, $, $$, reduced, on, signal, panel, stopFor
       if (previous) previous.node.replaceWith(node);
       else detailsLayer.append(node);
     });
-    settleUntil = performance.now() + 1100;
-    positionDetails();
+    // ResizeObserver measures the initial kit after layout, before paint.
+    // Avoid forcing page layout partway through Alpine's initialization.
+    if (!initial) {
+      settleUntil = performance.now() + 1100;
+      positionDetails();
+    }
   }
   function positionDetails() {
+    if (signal.aborted || document.hidden || root.classList.contains('viewer-away')) return;
     const box = rig.getBoundingClientRect();
     const s = box.width;
     if (!s || !detailPoints.length) return;
@@ -183,7 +200,7 @@ export function createDetails({ root, $, $$, reduced, on, signal, panel, stopFor
     });
     trackDetails();
   }
-  function trackDetails() {
+  function trackDetails(time) {
     if (trackingFrame) cancelAnimationFrame(trackingFrame);
     trackingFrame = 0;
     if (
@@ -194,6 +211,12 @@ export function createDetails({ root, $, $$, reduced, on, signal, panel, stopFor
       !detailPoints.length
     )
       return;
+    // Float is slow. Keep turns and active mouse tilt at the display rate.
+    if (time && time > settleUntil && time - lastUpdate < 32 && !rig.matches(':hover')) {
+      trackingFrame = requestAnimationFrame(trackDetails);
+      return;
+    }
+    lastUpdate = time ?? 0;
     const origin = rig.getBoundingClientRect();
     const centers = detailPoints.map((point) => point.anchor.getBoundingClientRect());
     detailPoints.forEach((p, i) => {
@@ -209,7 +232,8 @@ export function createDetails({ root, $, $$, reduced, on, signal, panel, stopFor
       if (p.last === x + ',' + y) return;
       p.last = x + ',' + y;
       p.button.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%)';
-      p.path.setAttribute('d', `M${x} ${y} L${p.elbow} ${p.lineY} H${p.end}`);
+      if (!compactDetails.matches || p === activePoint)
+        p.path.setAttribute('d', `M${x} ${y} L${p.elbow} ${p.lineY} H${p.end}`);
     });
     const atRest = reduced.matches || root.classList.contains('motion-paused') || activePoint;
     if (!atRest || (!reduced.matches && performance.now() < settleUntil))

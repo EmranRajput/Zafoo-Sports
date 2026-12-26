@@ -9,9 +9,13 @@
     </a>
     <nav class="primary" :class="{ open: mobileOpen }" id="navigation" aria-label="Main navigation">
       <a href="{{ route('home') }}#home" wire:navigate class="nav-home" data-action="home" @if($onHome) aria-current="page" @endif>Home</a>
-      <a href="{{ route('custom-services') }}" wire:navigate @if(request()->routeIs('custom-services')) aria-current="page" @endif>Custom Services</a>
+      <a href="{{ route('custom-services') }}" wire:navigate.hover @if(request()->routeIs('custom-services')) aria-current="page" @endif>Custom Services</a>
       <div class="category-menu">
-        <button id="catalogTrigger" x-ref="catalogTrigger" @click="toggleCatalog()" :aria-expanded="String(catalogOpen)" aria-expanded="false" aria-controls="catalog">Products <svg class="icon"><use href="#down"/></svg></button>
+        <a href="{{ route('products.index') }}" wire:navigate.hover @if(request()->routeIs('products.*')) aria-current="page" @endif>Products</a>
+        <button type="button" id="catalogTrigger" x-ref="catalogTrigger" aria-label="Browse team kits"
+                @click="toggleCatalog()" :aria-expanded="String(catalogOpen)" aria-expanded="false" aria-controls="catalog">
+          <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+        </button>
         <div id="catalog" hidden :hidden="!catalogOpen">
           @foreach ($kits as $kit)
             @if ($onHome)
@@ -37,6 +41,8 @@
     <div class="header-actions">
       @if ($onHome)
         <button class="cta quote-btn" data-action="quote"><span>Request a Quote <svg class="icon"><use href="#diagonal"/></svg></span></button>
+      @elseif (request()->routeIs('custom-services', 'products.*'))
+        <a class="cta quote-btn" href="#request-quote" @click="mobileOpen = catalogOpen = false"><span>Request a Quote <svg class="icon"><use href="#diagonal"/></svg></span></a>
       @else
         <a class="cta quote-btn" href="{{ route('home') }}#request-quote" wire:navigate><span>Request a Quote <svg class="icon"><use href="#diagonal"/></svg></span></a>
       @endif

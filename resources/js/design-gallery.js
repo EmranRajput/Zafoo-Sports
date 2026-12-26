@@ -1,5 +1,5 @@
 export default function designGallery() {
-  const compact = matchMedia('(max-width: 70rem)');
+  const compact = matchMedia('(max-width: 50rem)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let timer, touch;
   let direction = 1;

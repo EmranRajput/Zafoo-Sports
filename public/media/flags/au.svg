@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 60">
+  <rect width="90" height="60" fill="#012169"/>
+  <svg width="45" height="30" viewBox="0 0 60 40" overflow="hidden">
+    <path stroke="white" stroke-width="8" d="M0 0 60 40M60 0 0 40"/>
+    <path fill="#c8102e" d="M0 0 30 20H25.2L0 3.2ZM60 40 30 20H34.8L60 36.8ZM60 0 30 20V16.8L55.2 0ZM0 40 30 20V23.2L4.8 40Z"/>
+    <path stroke="white" stroke-width="13.33" d="M30 0V40M0 20H60"/>
+    <path stroke="#c8102e" stroke-width="8" d="M30 0V40M0 20H60"/>
+  </svg>
+  <defs>
+    <path id="star" d="M0 -4.5 0.869 -1.804 3.518 -2.806 1.952 -0.446 4.387 1.001 1.566 1.249 1.952 4.054 0 2.002 -1.952 4.054 -1.566 1.249 -4.387 1.001 -1.952 -0.446 -3.518 -2.806 -0.869 -1.804Z"/>
+  </defs>
+  <g fill="white">
+    <path transform="translate(22.5 45)" d="M0 -9 1.738 -3.608 7.036 -5.611 3.905 -0.891 8.774 2.003 3.131 2.497 3.905 8.109 0 4.005 -3.905 8.109 -3.131 2.497 -8.774 2.003 -3.905 -0.891 -7.036 -5.611 -1.738 -3.608Z"/>
+    <use href="#star" x="67.5" y="10"/>
+    <use href="#star" x="54" y="26"/>
+    <use href="#star" x="80" y="21.5"/>
+    <use href="#star" x="67.5" y="50"/>
+    <path transform="translate(73 34)" d="M0 -2.7 0.606 -0.834 2.568 -0.834 0.981 0.319 1.587 2.184 0 1.031 -1.587 2.184 -0.981 0.319 -2.568 -0.834 -0.606 -0.834Z"/>
+  </g>
+</svg>

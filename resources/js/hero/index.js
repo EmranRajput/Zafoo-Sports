@@ -3,10 +3,33 @@ import { createDetails } from './details';
 import { createDialogs } from './dialogs';
 import { createProduction } from './production';
 
+// Use the same boundary for the floating chat link and the homepage carousel.
+function observeHero(root, onChange) {
+  root.classList.remove('viewer-away');
+  if (!('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      root.classList.toggle('viewer-away', !entry.isIntersecting);
+      onChange?.(entry.isIntersecting);
+    },
+    { rootMargin: '-1px 0px 0px' },
+  );
+  observer.observe(root.querySelector('#home'));
+  return observer;
+}
+
 export function siteNavigation(onChange = () => {}) {
+  let heroObserver;
   return {
     mobileOpen: false,
     catalogOpen: false,
+    init() {
+      heroObserver = observeHero(this.$root);
+    },
+    destroy() {
+      heroObserver?.disconnect();
+    },
     toggleMenu() {
       this.mobileOpen = !this.mobileOpen;
       this.catalogOpen = false;
@@ -127,16 +150,11 @@ function mount(root, items, component) {
     details.settle();
   });
   on(document, 'visibilitychange', updateClock);
-  // Suspend the carousel and hotspot tracking while the visitor reads the rest of the page.
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      root.classList.toggle('viewer-away', !entry.isIntersecting);
-      updateClock();
-      if (entry.isIntersecting) details.positionDetails();
-    });
-    observer.observe(mainstage);
-    signal.addEventListener('abort', () => observer.disconnect());
-  }
+  const observer = observeHero(root, visible => {
+    updateClock();
+    if (visible) details.positionDetails();
+  });
+  signal.addEventListener('abort', () => observer?.disconnect());
   on(rig, 'pointerenter', (e) => {
     if (e.pointerType === 'mouse') {
       pointerOnKit = true;
@@ -205,15 +223,17 @@ function mount(root, items, component) {
       views = current();
     mainstage.style.setProperty('--kit-light', item().light);
     stage.setAttribute('aria-label', `${item().name}. ${item().desc}`);
-    // Enhance Blade's static images with the same moving fabric layers used for
-    // zoom and tilt. Never animate a restored Livewire snapshot as an outgoing kit.
+    // Keep the preloaded images on first paint. A Livewire history snapshot
+    // may contain controls or a kit in mid-turn, so rebuild those as usual.
     const old = activeKit;
-    const next = makeKit(index, views.upper, views.lower);
+    const initial = !old && holder.querySelector('.kit:only-child[data-view="front"] .fabric img')
+      && !holder.querySelector('.turn-piece');
+    const next = initial ? holder.firstElementChild : makeKit(index, views.upper, views.lower);
     next.removeAttribute('aria-hidden');
     enablePart($('.upper', next), 'upper');
     enablePart($('.lower', next), 'lower');
     activeKit = next;
-    holder.replaceChildren(next);
+    if (!initial) holder.replaceChildren(next);
     if (animate && !reduced.matches) {
       if (old) {
         old.inert = true;
@@ -389,20 +409,9 @@ function mount(root, items, component) {
   // Livewire may restore a DOM snapshot that was captured mid-transition.
   if (panel.open) panel.removeAttribute('open');
   $('#panelBody').replaceChildren();
-  root.classList.remove('motion-paused', 'viewer-away');
+  root.classList.remove('motion-paused');
   untilt();
-  applyActive(0);
-  if (!reduced.matches) {
-    $$('.copy > *').forEach((el, i) =>
-      el.animate(
-        [
-          { opacity: 0, translate: '0 14px' },
-          { opacity: 1, translate: '0 0' },
-        ],
-        { duration: 580, delay: i * 68, fill: 'backwards', easing: 'ease-out' },
-      ),
-    );
-  }
+  applyActive(0, 1, false);
 
   function destroy() {
     if (signal.aborted) return;

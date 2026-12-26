@@ -1,0 +1,193 @@
+.products-intro {
+  padding-bottom: clamp(2rem, 2.35vw, 2.8rem);
+}
+.products-intro .services-summary,
+.product-intro .services-summary {
+  max-width: 64rem;
+}
+.products-intro .service-button {
+  margin-top: 0.8em;
+}
+.product-browser {
+  padding: clamp(1.85rem, 2vw, 2.5rem) var(--side) 2rem;
+}
+.product-browser h2,
+.product-details h2,
+.product-quote h2 {
+  margin-bottom: 0.23em;
+  font-size: clamp(1.85rem, 2.25vw, 2.625rem);
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  -webkit-text-stroke: 0.022em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.product-browser p,
+.product-quote > div:first-child p,
+.product-details dd {
+  color: var(--muted);
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.65rem, 0.7vw, 0.875rem);
+  margin-block: 1.35em 1em;
+}
+.product-grid a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 0.55em 0.55em 0.8em;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 0.95em;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.018em;
+}
+.product-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.7em;
+  object-fit: contain;
+}
+.product-grid span {
+  margin-block: auto;
+  text-wrap: balance;
+}
+.product-browser p a,
+.product-trail a,
+.product-quote p a,
+.product-details a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.product-browser p a,
+.product-quote p a,
+.product-details a {
+  font-weight: 700;
+}
+@media (hover: hover) {
+  :is(.product-browser p, .product-trail, .product-quote p, .product-details) a:hover {
+    background: var(--accent);
+  }
+}
+.product-intro {
+  padding-block: clamp(1.6rem, 2.5vw, 3rem);
+}
+.product-trail {
+  color: var(--copy);
+  font-size: 0.9em;
+  margin-bottom: 0.75em;
+}
+.product-intro h1 {
+  font-size: clamp(1.55rem, min(7.2vw, 1.75rem + 2.75vw), 5rem);
+  line-height: 1.04;
+}
+.product-facts,
+.product-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65em;
+}
+.product-facts {
+  margin-block: 1.3em 1.45em;
+  font-size: clamp(0.88rem, 1vw, 1.175rem);
+  font-weight: 700;
+}
+.product-facts li {
+  padding: 0.45em 0.9em;
+  border: 1px solid var(--line);
+  border-radius: 99rem;
+}
+.product-actions .quote-request {
+  background: var(--ink);
+  color: white;
+}
+.product-actions .call-request {
+  color: var(--ink);
+  border-color: currentColor;
+  background: white;
+  box-shadow: none;
+}
+.product-quote {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+  padding: clamp(2.5rem, 4vw, 5rem) max(var(--side), (100% - 82rem) / 2);
+}
+.product-details {
+  padding: clamp(2.5rem, 4vw, 5rem) max(var(--side), (100% - 82rem) / 2);
+}
+.product-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75em 1.5em;
+}
+.product-details dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 5%;
+  margin-bottom: 1em;
+}
+.product-details dt:nth-of-type(2) { grid-area: 1 / 2; }
+.product-details dd:nth-of-type(2) { grid-area: 2 / 2; }
+.product-details dt:nth-of-type(4) { grid-area: 3 / 2; }
+.product-details dd:nth-of-type(4) { grid-area: 4 / 2; }
+.product-details dt {
+  font-weight: 700;
+  margin-top: 1em;
+}
+.product-quote {
+  background: var(--surface-soft);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+.product-quote p + p {
+  margin-top: 1em;
+}
+.product-quote .service-form p {
+  margin: 0;
+}
+@media (hover: hover) {
+  .product-grid a:hover {
+    border-color: var(--ink);
+    box-shadow: 0 0.6rem 1.25rem -0.75rem #1113;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .product-grid a {
+    transition: border-color 160ms, box-shadow 160ms;
+  }
+}
+@media (max-width: 64rem) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 48rem) {
+  .product-quote {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .product-details dl {
+    display: block;
+  }
+  .product-actions .service-button,
+  .product-quote .service-button {
+    padding-inline: 0.85em;
+  }
+}
+@media (max-width: 38rem) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: clamp(0.9rem, 3.8vw, 1rem);
+  }
+  .products-intro h1 {
+    font-size: 10.2vw;
+    text-wrap: balance;
+  }
+}

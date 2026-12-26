@@ -1,6 +1,93 @@
+.markets {
+  padding: clamp(1.35rem, 2.25vw, 2.5rem) var(--side, 4%);
+  background: var(--ink);
+  color: white;
+}
+.markets .portfolio-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.markets h2 {
+  font-size: clamp(1.6rem, 3.21vw, 2.5625rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  -webkit-text-stroke: 0.022em;
+  white-space: nowrap;
+}
+.markets h2::after {
+  content: '';
+  display: inline-block;
+  width: 0.3em;
+  height: 0.7em;
+  margin-inline-start: 0.25em;
+  border-inline: 0.1em solid var(--accent);
+  transform: skewX(-18deg);
+}
+.markets ul {
+  --separator-gap: clamp(0.5em, 6vw - 4.25rem, 3rem);
+  display: flex;
+  align-items: center;
+  gap: var(--separator-gap);
+  font-size: clamp(0.75rem, 1.5625vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.markets li {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.markets li + li {
+  border-inline-start: 1px solid var(--hair);
+  padding-inline-start: var(--separator-gap);
+}
+.markets img {
+  flex: none;
+  width: 1.5em;
+  height: 1em;
+  border-radius: 0.1em;
+}
+@media (50rem < width <= 84rem) {
+  .markets {
+    padding-inline: 2%;
+  }
+}
+@media (max-width: 50rem) {
+  .markets .portfolio-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .markets h2 {
+    font-size: min(5.95vw, max(1.6rem, 0.9rem + 2.55vw));
+  }
+  .markets ul {
+    --separator-gap: 1.7vw;
+    font-size: clamp(0.6875rem, 3.1vw, 1.125rem);
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .markets li {
+    gap: 0.35em;
+  }
+}
+@media (max-width: 22.5rem) {
+  .markets {
+    padding-inline: 2%;
+  }
+  .markets img {
+    width: 1.3em;
+    height: auto;
+  }
+}
+
 .portfolio {
-  background: #f4f5f5;
-  color: #090a09;
+  background: var(--surface-soft);
+  color: var(--ink);
   color-scheme: light;
   padding: clamp(2.25rem, 3.8vw, 5rem) 4% clamp(3rem, 5vw, 6rem);
 }
@@ -34,24 +121,24 @@
 }
 .portfolio-heading p {
   font-size: clamp(1rem, 0.66rem + 0.6vw, 1.4rem);
-  color: #444746;
+  color: var(--copy);
   line-height: 1.45;
   text-wrap: balance;
 }
 .portfolio .portfolio-reel {
   grid-area: 1 / 2 / 3;
   gap: 0.5em;
-  background: #0a0b0a;
+  background: var(--ink);
   color: #fff;
   font-size: clamp(1.125rem, 0.7rem + 0.8vw, 1.55rem);
 }
 .portfolio-reel .icon,
 .portfolio .portfolio-reel:hover {
   color: var(--accent);
-  background: #0a0b0a;
+  background: var(--ink);
 }
 .portfolio button:focus-visible {
-  outline-color: #090a09;
+  outline-color: var(--ink);
 }
 .portfolio-grid {
   display: grid;

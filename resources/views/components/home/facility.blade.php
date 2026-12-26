@@ -23,7 +23,7 @@
         <span>Plan a Factory Visit <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></span>
       </button>
     </div>
-    <div class="workstation-images">
+    <div class="workstation-images" x-intersect.once.margin.300px="$el.classList.add('in-range')">
       <div class="process-photo" role="img" aria-label="Tailor’s shears cutting black sports fabric"></div>
       <div class="process-photo" role="img" aria-label="Machine stitching a bright seam on mesh fabric"></div>
       <div class="process-photo" role="img" aria-label="Measuring the finished garment with a tailor’s tape"></div>

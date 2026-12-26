@@ -1,13 +1,11 @@
+import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm';
 import teamwearHero, { siteNavigation } from './hero';
 import designGallery from './design-gallery';
+import productViewer from './product-viewer';
 
-// Livewire owns the Alpine runtime, including initialization after wire:navigate.
-document.addEventListener(
-  'alpine:init',
-  () => {
-    window.Alpine.data('siteNavigation', siteNavigation);
-    window.Alpine.data('designGallery', designGallery);
-    window.Alpine.data('teamwearHero', teamwearHero);
-  },
-  { once: true },
-);
+// Keep the runtime in the versioned Vite bundle, off the PHP request path.
+Alpine.data('siteNavigation', siteNavigation);
+Alpine.data('designGallery', designGallery);
+Alpine.data('productViewer', productViewer);
+Alpine.data('teamwearHero', teamwearHero);
+Livewire.start();

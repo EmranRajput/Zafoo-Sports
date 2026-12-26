@@ -1,20 +1,19 @@
 @php
     $rows = [
         [
-            ['Team Colors', 'Mesh jerseys in red, yellow, green, blue and black'],
-            ['Player Numbers', 'Red number 24 with white stitching on black mesh'],
-            ['Collar Styles', 'Black V-neck with lime and white stripes'],
-            ['Team Crests', 'Embroidered black and lime bird crest on a white jersey'],
-            ['Matching Sets', 'Orange basketball jersey with matching navy shorts'],
-            ['Jersey Patterns', 'Diagonal blue brush strokes across a jersey sleeve'],
+            ['jr-cubs', 'JR Cubs', 'Three JR Cubs players in red jerseys and matching pants on a locker room bench', 562, 744],
+            ['team-lineup', 'Team Lineup', 'Four teammates in black uniforms with red numbers and silver helmets posing on grass', 350, 462],
+            ['gators', 'Gators in Motion', 'Gators player in a white jersey and orange socks turning toward the ball carrier', 744, 758],
+            ['village-boys', 'Village Boys 6U', 'Young player in a black helmet, white uniform with orange stripes and pink socks', 414, 764],
+            ['water-break', 'Water Break', 'Player in a black jersey and white gloves drinking water on the sideline', 570, 750],
+            ['purple-and-white', 'Purple & White', 'Two helmeted players showing purple and white uniforms with contrasting numbers', 524, 752],
         ],
         [
-            ['Varsity Patches', 'Cream chenille letter A on a green varsity jacket'],
-            ['Player Names', 'Parker and number 07 on the back of a navy jersey'],
-            ['Hood Lining', 'Grey hoodie with patterned lining and lime drawcord tips'],
-            ['Embroidery', 'Machine stitching a lime lightning bolt on black fabric'],
-            ['Side Stripes', 'Cream and gold trim on burgundy basketball shorts'],
-            ['Color Blocking', 'Navy, white and red panels on a zip-up jacket'],
+            ['number-seven', 'Number 7', 'Red number 7 outlined in white on the back of a black football jersey', 566, 755],
+            ['pregame-huddle', 'Before Kickoff', 'Village Boys players in white uniforms gathered with their coach under the goalpost', 347, 472],
+            ['the-ville', 'The Ville', 'Player wearing a black number 12 jersey with gold and white shoulder stripes', 749, 748],
+            ['sideline', 'On the Sideline', 'Coach next to players in red uniforms with white numbers and striped black helmets', 761, 517],
+            ['tc-ducks', 'TC Ducks', 'TC Ducks players in green jerseys and orange helmets posing with their coaches on the field', 754, 500],
         ],
     ];
 @endphp
@@ -22,30 +21,29 @@
 <section id="design-gallery" class="design-gallery home-light" aria-labelledby="design-title"
          x-data="designGallery" x-intersect:enter="visible = true" x-intersect:leave="visible = false">
     <div class="design-intro">
-        <p class="design-kicker">Design Gallery</p>
-        <h2 id="design-title">Make It <mark>Yours</mark></h2>
-        <p class="design-summary">Explore sample designs for team uniforms, warmups and varsity jackets.</p>
+        <p class="design-kicker">Youth Football Gallery</p>
+        <h2 id="design-title">Made by <mark>Zafoo Sports</mark></h2>
+        <p class="design-summary">We made these custom football uniforms for the JR Cubs, the TC Ducks and other youth teams, using each team’s colors, logos and player numbers.</p>
     </div>
 
     <div class="design-rows" :class="{ ready: true, looping: loop, playing: visible && !paused }"
          :style="{ '--page': page }"
          @touchstart.passive="startSwipe($event)" @touchend.passive="endSwipe($event)">
-        @foreach ($rows as $rowIndex => $row)
+        @foreach ($rows as $row)
             <div class="design-row">
                 <div class="design-strip">
                     @foreach (array_chunk($row, 2) as $pair)
                         <div class="design-pair">
-                            @foreach ($pair as $column => [$label, $alt])
+                            @foreach ($pair as [$photo, $label, $alt, $width, $height])
                                 @php
-                                    $wide = $column === $rowIndex;
-                                    $base = asset('media/design-gallery/'.Str::slug($label));
-                                    [$width, $height] = $wide ? [636, 398] : [504, 504];
+                                    $base = asset('media/design-gallery/'.$photo);
+                                    $sizes = count($pair) === 1 ? '94vw, 32vw' : '47vw, 16vw';
                                 @endphp
-                                <figure>
+                                <figure data-photo="{{ $photo }}">
                                     <img src="{{ $base }}.webp" alt="{{ $alt }}"
-                                         srcset="{{ $base }}-sm.webp {{ $width / 2 }}w, {{ $base }}.webp {{ $width }}w"
-                                         sizes="auto, (max-width: 70rem) {{ $wide ? '53vw' : '39vw' }}, {{ $wide ? '18vw' : '12vw' }}"
-                                         width="{{ $width }}" height="{{ $height }}" loading="lazy" decoding="async">
+                                         srcset="{{ $base }}-sm.webp {{ round($width / 2) }}w, {{ $base }}.webp {{ $width }}w"
+                                         sizes="auto, (max-width: 50rem) {{ $sizes }}"
+                                         width="{{ $width }}" height="{{ $height }}" loading="lazy" fetchpriority="low" decoding="async">
                                     <figcaption>{{ $label }}</figcaption>
                                 </figure>
                             @endforeach
@@ -57,15 +55,15 @@
     </div>
 
     <div class="design-controls" x-cloak>
-        <button type="button" class="design-back" aria-label="Previous designs" @click="move(-1)">
+        <button type="button" class="design-back" aria-label="Previous team photos" @click="move(-1)">
             <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
         </button>
         <div class="design-progress" aria-hidden="true"><span :style="{ transform: 'translateX(' + page * 100 + '%)' }"></span></div>
-        <button type="button" class="design-next" aria-label="Next designs" @click="move(1)">
+        <button type="button" class="design-next" aria-label="Next team photos" @click="move(1)">
             <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
         </button>
         <button type="button" class="design-play" @click="paused = !paused"
-                :aria-label="paused ? 'Play design gallery' : 'Pause design gallery'">
+                :aria-label="paused ? 'Play football gallery' : 'Pause football gallery'">
             <svg class="icon" aria-hidden="true"><use :href="paused ? '#play' : '#pause'"/></svg>
         </button>
     </div>

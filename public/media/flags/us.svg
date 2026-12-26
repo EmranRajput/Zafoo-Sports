@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195 130">
+  <rect width="195" height="130" fill="#b31942"/>
+  <path stroke="white" stroke-width="10" d="M0 15H195M0 35H195M0 55H195M0 75H195M0 95H195M0 115H195"/>
+  <rect width="78" height="70" fill="#253863"/>
+  <defs>
+    <path id="star" fill="white" d="M0 -3.3 0.741 -1.02 3.138 -1.02 1.199 0.39 1.94 2.67 0 1.26 -1.94 2.67 -1.199 0.39 -3.138 -1.02 -0.741 -1.02Z"/>
+    <g id="six"><use href="#star" x="6.5" y="0"/><use href="#star" x="19.5" y="0"/><use href="#star" x="32.5" y="0"/><use href="#star" x="45.5" y="0"/><use href="#star" x="58.5" y="0"/><use href="#star" x="71.5" y="0"/></g>
+    <g id="five"><use href="#star" x="13" y="0"/><use href="#star" x="26" y="0"/><use href="#star" x="39" y="0"/><use href="#star" x="52" y="0"/><use href="#star" x="65" y="0"/></g>
+  </defs>
+  <use href="#six" x="0" y="7"/>
+  <use href="#five" x="0" y="14"/>
+  <use href="#six" x="0" y="21"/>
+  <use href="#five" x="0" y="28"/>
+  <use href="#six" x="0" y="35"/>
+  <use href="#five" x="0" y="42"/>
+  <use href="#six" x="0" y="49"/>
+  <use href="#five" x="0" y="56"/>
+  <use href="#six" x="0" y="63"/>
+</svg>

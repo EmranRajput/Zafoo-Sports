@@ -1,6 +1,48 @@
+/* Shade only the top edge of each new page section. */
+.zafoo-hero main > * + *,
+.zafoo-hero main + .site-footer {
+  box-shadow:
+    inset 0 1px 0 var(--section-edge, #1018200d),
+    inset 0 14px 18px -18px var(--section-shade, #10182033);
+}
+.home-band:not(.home-light),
+.site-footer {
+  --section-edge: #ffffff1a;
+  --section-shade: #ffffff14;
+}
+
+/* Skip offscreen layout and painting. Reserve the approximate content height
+   on the first pass, then use the measured height as sections leave view.
+   Resolve the whole page for deep links so anchors have exact offsets. */
+main:not(:has(:target:not(#home))) > :is(.portfolio, .design-gallery, .why-zafoo, .apparel, .facility, .why-us, .ordering, .faq) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--estimated-height);
+}
+.portfolio { --estimated-height: 54vw; }
+.design-gallery { --estimated-height: 52vw; }
+.why-zafoo, .apparel { --estimated-height: max(50rem, 55vw); }
+.facility, .why-us, .ordering { --estimated-height: max(26rem, 38vw); }
+.faq { --estimated-height: 60rem; }
+@media (width < 54rem) {
+  .portfolio { --estimated-height: calc(10rem + 150vw); }
+  .design-gallery { --estimated-height: calc(12rem + 116vw); }
+  .why-zafoo { --estimated-height: 92rem; }
+  .facility { --estimated-height: calc(26rem + 67vw); }
+  .why-us { --estimated-height: 50rem; }
+  .ordering { --estimated-height: 39rem; }
+  .faq { --estimated-height: 95rem; }
+}
+@media (width < 48rem) {
+  .apparel { --estimated-height: 140rem; }
+  .why-us { --estimated-height: 86rem; }
+}
+.design-pair figure, .service-photo, .design-card-photo {
+  content-visibility: auto;
+}
+
 .home-band {
   padding: clamp(3rem, 5.4vw, 6.5rem) 4%;
-  background: #090a09;
+  background: var(--ink);
   color: #fff;
 }
 .home-inner {
@@ -10,7 +52,7 @@
 }
 .home-light {
   color-scheme: light;
-  color: #0a0b09;
+  color: var(--ink);
   background: white;
 }
 .home-split {
@@ -44,7 +86,7 @@
   padding-inline: 1.4em;
 }
 .home-light :is(a, summary, button, input, select, textarea):focus-visible {
-  outline: 3px solid #111;
+  outline: 3px solid var(--ink);
   outline-offset: 4px;
 }
 
@@ -106,7 +148,7 @@
   bottom: -2%;
   padding: 0.2em 0.42em;
   border-radius: 0.22em;
-  color: #080908;
+  color: var(--ink);
   background: var(--accent);
   font:
     800 clamp(1rem, 1.4vw, 1.5rem)/1 Barlow,
@@ -122,8 +164,7 @@
   margin-top: 1.55rem;
 }
 .order-steps p,
-.station-detail,
-.faq-list p {
+.station-detail {
   margin-top: 0.6rem;
   font-size: clamp(0.96rem, 0.64rem + 0.45vw, 1.2rem);
   line-height: 1.55;
@@ -169,10 +210,6 @@
   isolation: isolate;
   overflow: hidden;
   border-radius: clamp(0.8rem, 1.3vw, 1.5rem);
-}
-.faq-list p {
-  color: #474a48;
-  max-width: 55ch;
 }
 .home-inner .home-kicker {
   display: flex;
@@ -262,6 +299,9 @@
     visibility 0s 320ms;
   opacity: 0;
 }
+.workstation-images.in-range .process-photo {
+  background-image: url(../hero/images/production.webp);
+}
 .workstation-images .process-photo:nth-child(2) {
   background-position-x: 50%;
 }
@@ -276,72 +316,9 @@
   opacity: 1;
 }
 
-/* Questions and requests */
-.faq .home-split,
+/* Quote requests */
 .request-quote .home-split {
   grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
-}
-.faq .home-title {
-  align-self: start;
-  max-width: 11ch;
-}
-.faq .home-title::after {
-  content: '';
-  display: block;
-  width: 1.3em;
-  height: 0.1em;
-  margin-top: 0.38em;
-  background: var(--accent);
-}
-.faq-list {
-  border-top: 1px solid #cccfc9;
-}
-.faq-list details {
-  border-bottom: 1px solid #cccfc9;
-}
-.faq-list summary,
-.faq-list summary::after {
-  display: flex;
-  align-items: center;
-}
-.faq-list summary {
-  justify-content: space-between;
-  gap: 1rem;
-  list-style: none;
-  font:
-    700 clamp(1.32rem, 1.85vw, 2rem)/1.12 Barlow,
-    sans-serif;
-  cursor: pointer;
-  padding-block: 0.74em;
-}
-.faq-list summary::-webkit-details-marker {
-  display: none;
-}
-.faq-list summary::after {
-  content: '+';
-  justify-content: center;
-  width: 1.45em;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #f0f1ed;
-  flex-shrink: 0;
-  font:
-    400 1em/1 DM,
-    sans-serif;
-}
-.faq-list details[open] summary::after {
-  content: '−';
-  background: var(--accent);
-}
-.faq-list p {
-  margin: -0.2rem 0 1.35rem;
-  max-width: 62ch;
-  padding-right: 2rem;
-}
-.faq-list a {
-  color: #111;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
 }
 .request-quote {
   background:
@@ -387,16 +364,16 @@
   font:
     400 1rem/1.4 DM,
     sans-serif;
-  color: #111;
+  color: var(--ink);
   background-color: #fafbf9;
-  border: 1px solid #b9bcb7;
+  border: 1px solid var(--field-line);
   border-radius: 0.4rem;
 }
 .quote-field select {
   cursor: pointer;
 }
 .quote-field :is(input, textarea)::placeholder {
-  color: #646863;
+  color: var(--muted);
 }
 .quote-field [aria-invalid='true'] {
   border-color: #9b1919;
@@ -411,7 +388,7 @@
   grid-column: 1 / -1;
 }
 .quote-form .cta {
-  background: #0c0d0a;
+  background: var(--ink);
   color: white;
   font-size: 1.35rem;
 }
@@ -433,6 +410,52 @@
     700 2rem/1.1 Barlow,
     sans-serif;
   text-wrap: balance;
+}
+
+/* Float the icon while keeping the tap target still. */
+.floating-whatsapp {
+  display: none;
+  position: fixed;
+  z-index: 6;
+  right: calc(clamp(1rem, 2vw, 2rem) + env(safe-area-inset-right, 0px));
+  bottom: calc(clamp(1.25rem, 2vw, 2rem) + env(safe-area-inset-bottom, 0px));
+  width: clamp(3.25rem, 4.5vw, 4.25rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #fff;
+}
+.viewer-away .floating-whatsapp {
+  display: block;
+}
+.floating-whatsapp svg {
+  width: 100%;
+  height: 100%;
+  padding: 21%;
+  border-radius: 50%;
+  background: #20cc63;
+  box-shadow:
+    0 0 0 2px #fff9,
+    0 0 0 7px #25d36629,
+    0 6px 18px #082b1b40;
+}
+.floating-whatsapp:is(:hover, :focus-visible) svg {
+  background: #11974a;
+  animation-play-state: paused;
+}
+.floating-whatsapp:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 5px;
+  box-shadow: 0 0 0 5px var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .floating-whatsapp svg {
+    animation: whatsapp-float 3.2s ease-in-out infinite;
+  }
+  @keyframes whatsapp-float {
+    50% {
+      transform: translateY(-6px);
+    }
+  }
 }
 
 /* Page footer */
@@ -503,6 +526,9 @@
   flex-wrap: wrap;
   border-top: 1px solid var(--hair);
   padding-top: 1.5rem;
+}
+.site-footer:has(+ .floating-whatsapp) .footer-end {
+  padding-right: calc(4rem + env(safe-area-inset-right, 0px));
 }
 .footer-end small {
   color: #b9bcb6;
@@ -598,11 +624,8 @@
   .facility .home-title {
     text-wrap: balance;
   }
-  .faq .home-title,
   .request-intro .home-title {
     max-width: none;
-  }
-  .request-intro .home-title {
     font-size: clamp(2.95rem, 11.2vw, 5.3rem);
   }
   .request-intro .home-lead {
