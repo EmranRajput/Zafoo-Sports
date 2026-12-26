@@ -2,6 +2,7 @@
   $onHome = request()->routeIs('home');
   $home = $onHome ? '' : route('home');
 @endphp
+<x-home.social />
 <footer class="site-footer">
   <div class="home-inner">
     <div class="footer-main">

@@ -257,6 +257,36 @@ class InteractiveHeroTest extends TestCase
         }
     }
 
+    public function test_social_strip_links_to_platform_homepages_before_the_shared_footer(): void
+    {
+        $networks = [
+            'Instagram' => 'https://www.instagram.com/',
+            'TikTok' => 'https://www.tiktok.com/',
+            'LinkedIn' => 'https://www.linkedin.com/',
+            'Facebook' => 'https://www.facebook.com/',
+            'Twitter' => 'https://x.com/',
+        ];
+
+        foreach (['/', '/custom-services', '/products', '/products/football-uniforms', '/products/football-uniforms/jr-cubs'] as $path) {
+            $page = $this->page($path);
+            $strip = $page->query('//section[@id="social"]');
+            $this->assertCount(1, $strip, $path);
+            $section = $strip->item(0);
+            $this->assertCount(1, $page->query('following-sibling::*[1][self::footer]', $section));
+            $this->assertCount(1, $page->query('.//button[@aria-controls="social-track"]', $section));
+            $links = $page->query('.//ul[not(@aria-hidden)]//a', $section);
+            $this->assertCount(count($networks), $links);
+            foreach ($links as $link) {
+                $name = trim($link->textContent);
+                $this->assertSame($networks[$name], $link->getAttribute('href'));
+                $this->assertSame('_blank', $link->getAttribute('target'));
+                $this->assertStringContainsString('noopener', $link->getAttribute('rel'));
+                $this->assertCount(1, $page->query('.//*[@id="social-'.strtolower($name).'"]', $section));
+            }
+            $this->assertCount(5, $page->query('.//ul[@aria-hidden="true"]//a[@tabindex="-1"]', $section));
+        }
+    }
+
     public function test_faq_renders_questions_and_answers_for_each_teamwear_category(): void
     {
         config(['services.whatsapp.number' => null]);

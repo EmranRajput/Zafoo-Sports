@@ -1,6 +1,7 @@
 /* Shade only the top edge of each new page section. */
 .zafoo-hero main > * + *,
-.zafoo-hero main + .site-footer {
+.zafoo-hero main + .social-band,
+.zafoo-hero .social-band + .site-footer {
   box-shadow:
     inset 0 1px 0 var(--section-edge, #1018200d),
     inset 0 14px 18px -18px var(--section-shade, #10182033);
