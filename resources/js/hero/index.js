@@ -1,26 +1,33 @@
 import { createGarments } from './garments';
 import { createDetails } from './details';
 import { createDialogs } from './dialogs';
+import { createProduction } from './production';
+
+export function siteNavigation(onChange = () => {}) {
+  return {
+    mobileOpen: false,
+    catalogOpen: false,
+    toggleMenu() {
+      this.mobileOpen = !this.mobileOpen;
+      this.catalogOpen = false;
+      onChange();
+    },
+    toggleCatalog() {
+      this.catalogOpen = !this.catalogOpen;
+      onChange();
+    },
+  };
+}
 
 export default function teamwearHero(items) {
   let carousel;
   return {
-    mobileOpen: false,
-    catalogOpen: false,
+    ...siteNavigation(() => carousel.updateClock()),
     init() {
       carousel = mount(this.$root, items, this);
     },
     destroy() {
       carousel?.destroy();
-    },
-    toggleMenu() {
-      this.mobileOpen = !this.mobileOpen;
-      this.catalogOpen = false;
-      carousel.updateClock();
-    },
-    toggleCatalog() {
-      this.catalogOpen = !this.catalogOpen;
-      carousel.updateClock();
     },
   };
 }
@@ -47,6 +54,7 @@ function mount(root, items, component) {
   const cycle = $('#cycle');
   const samples = $$('.sample', thumbnails);
   const context = { root, items, $, $$, reduced, on, signal, panel, stopForChoice };
+  const syncProduction = createProduction(context);
   const garments = createGarments(context);
   const { selection, item, current, makeKit, makePart, reveal } = garments;
   const details = createDetails({ ...context, untilt });
@@ -55,6 +63,7 @@ function mount(root, items, component) {
     smallScreen,
     updateClock,
     chooseKit,
+    focusViewer,
     positionDetails: details.positionDetails,
     garments,
   });
@@ -72,10 +81,15 @@ function mount(root, items, component) {
   }
 
   function updateClock() {
-    const waiting =
-      panel.open || document.hidden || pointerOnKit || component.mobileOpen || component.catalogOpen;
+    const obscured =
+      panel.open ||
+      document.hidden ||
+      component.mobileOpen ||
+      component.catalogOpen ||
+      root.classList.contains('viewer-away');
+    syncProduction(!obscured && !root.classList.contains('motion-paused'));
     if (interval) {
-      if (waiting) interval.pause();
+      if (obscured || pointerOnKit) interval.pause();
       else if (interval.playState === 'paused') interval.play();
     }
   }
@@ -91,7 +105,7 @@ function mount(root, items, component) {
     cycle.title = action;
     $('.icon use', cycle).setAttribute('href', rotating ? '#pause' : '#play');
     $('#announcement').setAttribute('aria-live', rotating ? 'off' : 'polite');
-    if (!rotating) return;
+    if (!rotating) return updateClock();
     const progress = $('.progress circle', samples[selection.index]);
     interval = progress.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: AUTO_MS });
     interval.onfinish = () => {
@@ -113,6 +127,16 @@ function mount(root, items, component) {
     details.settle();
   });
   on(document, 'visibilitychange', updateClock);
+  // Suspend the carousel and hotspot tracking while the visitor reads the rest of the page.
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      root.classList.toggle('viewer-away', !entry.isIntersecting);
+      updateClock();
+      if (entry.isIntersecting) details.positionDetails();
+    });
+    observer.observe(mainstage);
+    signal.addEventListener('abort', () => observer.disconnect());
+  }
   on(rig, 'pointerenter', (e) => {
     if (e.pointerType === 'mouse') {
       pointerOnKit = true;
@@ -217,6 +241,17 @@ function mount(root, items, component) {
     applyActive(i, dir);
   }
 
+  function focusViewer() {
+    samples[selection.index].focus({ preventScroll: true });
+    const showcase = $('.showcase');
+    const fits = showcase.offsetHeight <= window.innerHeight;
+    const target = fits ? showcase : $('.product-area');
+    target.scrollIntoView({
+      block: fits ? 'start' : 'center',
+      behavior: reduced.matches ? 'instant' : 'smooth',
+    });
+  }
+
   on(turn, 'click', () => {
     stopForChoice();
     current().upper = current().lower = turn.dataset.view;
@@ -245,6 +280,7 @@ function mount(root, items, component) {
       const i = Number(control.dataset.product);
       chooseKit(i, i < selection.index ? -1 : 1);
       if (menu.contains(control)) (smallScreen.matches ? $('.menu-toggle') : trigger).focus();
+      if (control.closest('#portfolio, .site-footer')) focusViewer();
       closeMenus();
     }
     if (control.dataset.step) {
@@ -271,7 +307,8 @@ function mount(root, items, component) {
       e.target.closest('input,textarea,select,[contenteditable]')
     )
       return;
-    if (!root.contains(e.target) && e.target !== document.body) return;
+    if (e.target === document.body ? root.classList.contains('viewer-away') : !e.target.closest('.showcase'))
+      return;
     if (e.key === 'Tab') stopForChoice();
     if (e.key === 'Escape') {
       if (component.mobileOpen) $('.menu-toggle').focus();
@@ -352,7 +389,7 @@ function mount(root, items, component) {
   // Livewire may restore a DOM snapshot that was captured mid-transition.
   if (panel.open) panel.removeAttribute('open');
   $('#panelBody').replaceChildren();
-  root.classList.remove('motion-paused');
+  root.classList.remove('motion-paused', 'viewer-away');
   untilt();
   applyActive(0);
   if (!reduced.matches) {

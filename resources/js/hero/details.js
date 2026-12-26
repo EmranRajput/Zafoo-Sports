@@ -186,7 +186,14 @@ export function createDetails({ root, $, $$, reduced, on, signal, panel, stopFor
   function trackDetails() {
     if (trackingFrame) cancelAnimationFrame(trackingFrame);
     trackingFrame = 0;
-    if (signal.aborted || document.hidden || panel.open || !detailPoints.length) return;
+    if (
+      signal.aborted ||
+      document.hidden ||
+      panel.open ||
+      root.classList.contains('viewer-away') ||
+      !detailPoints.length
+    )
+      return;
     const origin = rig.getBoundingClientRect();
     const centers = detailPoints.map((point) => point.anchor.getBoundingClientRect());
     detailPoints.forEach((p, i) => {

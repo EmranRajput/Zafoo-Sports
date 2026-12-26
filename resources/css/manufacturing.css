@@ -1,0 +1,146 @@
+.manufacturing {
+  padding: clamp(2.5rem, 2.8vw, 3.5rem) 4% clamp(3rem, 3.2vw, 4rem);
+  color-scheme: light;
+  background: #fff;
+  color: #080908;
+  font-family: Barlow, Arial, sans-serif;
+}
+
+.manufacturing-intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  color: #414340;
+  font-size: clamp(0.875rem, 0.6rem + 0.63vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.145em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.manufacturing-intro::before,
+.manufacturing-intro::after {
+  content: '';
+  flex: 0 0 2.4em;
+  height: 0.16em;
+  background: currentColor;
+}
+.manufacturing h2 {
+  margin-block: 0.17em 0.21em;
+  font-size: min(9.5vw, 2rem + 7vw, 10rem);
+  font-weight: 800;
+  line-height: 0.91;
+  letter-spacing: -0.018em;
+  text-transform: uppercase;
+}
+.manufacturing h2 span {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+.manufacturing mark {
+  display: inline-block;
+  padding: 0 0.14em 0.055em 0.12em;
+  border-radius: 0.055em;
+  transform: translateY(-0.05em) rotate(1deg);
+  background: var(--accent);
+  color: #080908;
+  line-height: 0.9;
+}
+.manufacturing h2 span + span {
+  padding-bottom: 0.055em;
+  border-bottom: 0.045em solid currentColor;
+}
+.manufacturing-benefits {
+  display: flex;
+  justify-content: center;
+  gap: 1.75em;
+  font-size: clamp(1rem, 0.55rem + 0.82vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+.manufacturing-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.manufacturing-benefits .icon {
+  width: 1.25em;
+  height: 1.25em;
+}
+.manufacturing-actions {
+  gap: 0.7em;
+  margin-top: 1.05em;
+  font-size: clamp(1.2rem, 0.8rem + 0.9vw, 1.875rem);
+}
+.manufacturing-actions .cta {
+  font-size: inherit;
+  padding-inline: 1.45em;
+  min-height: 2.45em;
+}
+.manufacturing-actions .cta.sub-action {
+  background: transparent;
+  color: inherit;
+}
+.manufacturing-actions .cta.sub-action:hover {
+  background: #080908;
+  border-color: #080908;
+  color: #fff;
+}
+.manufacturing-actions .cta:focus-visible {
+  outline-color: #080908;
+}
+
+@media (max-width: 56rem) {
+  .manufacturing h2 {
+    font-size: 12vw;
+    margin-block: 0.35em;
+  }
+  .manufacturing-intro {
+    max-width: 32em;
+    margin-inline: auto;
+    letter-spacing: 0.1em;
+  }
+  .manufacturing-benefits {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 1em 2em;
+    text-align: left;
+  }
+}
+@media (max-width: 32rem) {
+  .manufacturing-intro {
+    font-size: 0.75rem;
+    gap: 0.6em;
+  }
+  .manufacturing-intro::before,
+  .manufacturing-intro::after {
+    flex-basis: 1.5em;
+  }
+  .manufacturing h2 {
+    font-size: 13.5vw;
+    margin-block: 0.45em;
+  }
+  .manufacturing-benefits {
+    font-size: clamp(0.8rem, 3.7vw, 1.05rem);
+    letter-spacing: 0.025em;
+    column-gap: 1.2em;
+  }
+  .manufacturing-actions {
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+  .manufacturing-actions .cta {
+    flex: 1;
+    padding-inline: 0.6em;
+  }
+}
+@media (max-width: 22rem) {
+  .manufacturing-benefits {
+    column-gap: 0.75em;
+    letter-spacing: 0.01em;
+  }
+}

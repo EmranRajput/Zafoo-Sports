@@ -1,5 +1,10 @@
 @import 'tailwindcss' source(none);
 @import './hero.css';
+@import './manufacturing.css';
+@import './portfolio.css';
+@import './home.css';
+@import './why-zafoo.css';
+@import './design-gallery.css';
 
 @source '../views';
 @source not '../views/welcome.blade.php';

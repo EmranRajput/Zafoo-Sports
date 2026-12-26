@@ -22,7 +22,27 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-[#000000]">
-    <x-hero />
+    @php($kits = config('teamwear'))
+    <div class="zafoo-hero" x-data="teamwearHero(@js($kits))">
+        <x-hero.symbols />
+        <main>
+            <x-hero :kits="$kits" />
+            <x-manufacturing />
+            <x-portfolio :kits="$kits" />
+            <x-home.how-it-works />
+            <x-home.why-zafoo />
+            <x-home.facility />
+            <x-home.faq />
+            <x-home.request-quote />
+            <x-home.design-gallery />
+        </main>
+        <x-home.footer />
+        <dialog id="panel" aria-labelledby="panel-title">
+            <button class="circle close" type="button" aria-label="Close dialog" autofocus><svg class="icon"><use href="#close"/></svg></button>
+            <div id="panelBody"></div>
+        </dialog>
+        <noscript>Enable JavaScript to switch kits and explore product details.</noscript>
+    </div>
     @livewireScripts
 </body>
 </html>

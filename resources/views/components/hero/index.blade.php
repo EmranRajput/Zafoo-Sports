@@ -1,17 +1,19 @@
-@php($kits = config('teamwear'))
+@props(['kits'])
 
-<div class="zafoo-hero" x-data="teamwearHero(@js($kits))">
-  <x-hero.symbols />
-  <main class="showcase relative isolate grid overflow-hidden" id="home">
+<section class="showcase relative isolate grid overflow-hidden" id="home" aria-labelledby="hero-heading">
     <x-hero.navigation :kits="$kits" />
     <div class="mainstage relative" style="--kit-light: {{ $kits[0]['light'] }}">
       <div class="copy">
         <p class="eyebrow"><i class="slashes"></i>Sialkot, Pakistan</p>
-        <h1><span>Custom Sportswear</span> <span>Manufacturer</span></h1>
+        <h1 id="hero-heading"><span>Custom Sportswear</span> <span>Manufacturer</span></h1>
         <p class="intro">We make American football jerseys and pants in your <br>team colors, with your logo and player numbers.</p>
         <ol class="production grid grid-cols-3" aria-label="How we make your kit">
-          @foreach (['Cutting', 'Stitching', 'Quality Check'] as $step)
-            <li class="process-photo"><span>{{ $step }}</span></li>
+          @foreach (['cutting' => 'Cutting', 'stitching' => 'Stitching', 'quality-check' => 'Quality Check'] as $clip => $step)
+            <li class="process-photo">
+              <video data-clip="{{ $clip }}" width="288" height="260" muted playsinline preload="none"
+                     aria-hidden="true" disablepictureinpicture></video>
+              <span>{{ $step }}</span>
+            </li>
           @endforeach
         </ol>
         <div class="main-actions">
@@ -39,10 +41,4 @@
       </div>
       <x-hero.controls :kits="$kits" />
     </div>
-  </main>
-  <dialog id="panel" aria-labelledby="panel-title">
-    <button class="circle close" type="button" aria-label="Close dialog" autofocus><svg class="icon"><use href="#close"/></svg></button>
-    <div id="panelBody"></div>
-  </dialog>
-  <noscript>Enable JavaScript to switch kits and explore product details.</noscript>
-</div>
+</section>
