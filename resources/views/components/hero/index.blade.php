@@ -26,7 +26,7 @@
           <div class="product-stage" role="group" aria-label="{{ $kits[0]['name'] }}. {{ $kits[0]['desc'] }}">
             <span class="tilt"><span id="product"><x-hero.kit :kit="$kits[0]" featured /></span></span>
           </div>
-          <div id="kitDetails" role="group" aria-label="Explore kit details"></div>
+          <div id="kitDetails" role="group" aria-label="Explore kit details" hidden></div>
         </div>
         <div class="viewer-actions flex items-center">
           <button class="circle prev" data-step="-1" aria-label="Previous kit"><svg class="icon"><use href="#arrow"/></svg></button>

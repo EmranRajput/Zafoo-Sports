@@ -219,6 +219,7 @@ class InteractiveHeroTest extends TestCase
     public function test_production_cards_keep_their_labels_and_defer_silent_video_downloads(): void
     {
         $page = $this->homepage();
+        $this->assertCount(1, $page->query('//*[@id="home"]//*[@id="kitDetails" and @hidden]'));
         $clips = $page->query('//main//ol/li/video');
         $steps = ['cutting' => 'Cutting', 'stitching' => 'Stitching', 'quality-check' => 'Quality Check'];
 

@@ -1,3 +1,8 @@
+import football from '../../hero/images/football.webp';
+import bottoms from '../../hero/images/bottoms.webp';
+
+const originalSheets = { football, bottoms };
+
 // All coordinates refer to the unrotated, cropped piece, in percent.
 // Every view has one upper and one lower feature. Only visible design details
 // are listed here. No unverified fibre content or performance claims.
@@ -77,16 +82,24 @@ export function createDetails({ root, $, $$, reduced, on, signal, panel, stopFor
       const { node, button, zoom, info, part } = point;
       const crop = part.cloneNode(true);
       $$('.register, .turn-piece', crop).forEach((el) => el.remove());
-      // The lens uses the original sheet, even for the lightweight opening kit.
+      // Keep the already visible preview in the lens until the sharper sheet
+      // decodes. A late download must never replace a newer selection.
       const fabric = $('.fabric', crop);
-      if (fabric.firstElementChild) {
-        fabric.replaceChildren();
-        fabric.style.removeProperty('background-image');
+      const preview = $('img', fabric);
+      if (preview && originalSheets[part.dataset.sheet]) {
+        const original = new Image();
+        original.src = originalSheets[part.dataset.sheet];
+        original.decode().then(() => {
+          if (signal.aborted || !zoom.contains(crop)) return;
+          fabric.style.removeProperty('background-image');
+          preview.remove();
+        }).catch(() => { /* Keep the preview if the full sheet is unavailable. */ });
       }
       crop.style.transformOrigin = info.x + '% ' + info.y + '%';
       crop.style.transform = 'translate(-' + info.x + '%,-' + info.y + '%)';
       zoom.replaceChildren(crop);
       button.setAttribute('aria-expanded', 'true');
+      node.classList.remove('arrive');
       node.classList.add('expanded');
     }
     positionDetails();
@@ -134,21 +147,24 @@ export function createDetails({ root, $, $$, reduced, on, signal, panel, stopFor
         path: $('path', node),
         last: '',
       };
+      // A floating point can travel between press and release.
+      button.onpointerdown = (event) => {
+        if (event.isPrimary && event.button === 0) button.setPointerCapture(event.pointerId);
+      };
       button.onclick = () => setDetailFocus(activePoint === point ? null : point);
       label.onclick = () => button.click();
       detailPoints[n] = point;
       if (previous) previous.node.replaceWith(node);
       else detailsLayer.append(node);
     });
-    // ResizeObserver measures the initial kit after layout, before paint.
-    // Avoid forcing page layout partway through Alpine's initialization.
+    // The first measurement runs when the opening media is visible.
     if (!initial) {
       settleUntil = performance.now() + 1100;
       positionDetails();
     }
   }
   function positionDetails() {
-    if (signal.aborted || document.hidden || root.classList.contains('viewer-away')) return;
+    if (signal.aborted || detailsLayer.hidden || document.hidden || root.classList.contains('viewer-away')) return;
     const box = rig.getBoundingClientRect();
     const s = box.width;
     if (!s || !detailPoints.length) return;
@@ -164,18 +180,12 @@ export function createDetails({ root, $, $$, reduced, on, signal, panel, stopFor
     detailPoints.forEach((point, n) => {
       const [w, h] = sizes[n];
       const stacked = compact && s < 300;
-      const below = compact ? stacked && !n : n === 1 && point.info.y > 40;
+      const below = n === 1 && (compact || point.info.y > 40);
       let left, top;
       if (compact) {
-        // Open the requested label on the opposite side of the outfit.
-        left = n ? Math.max(-12, Math.min(0.02 * s, 0.65 * s - w)) : Math.max(s * 0.31, s - w);
-        left = Math.min(s - w, Math.max(left, 0));
-        if (stacked) {
-          // A short stage fits the label above or below the lens, not alongside it.
-          top = below ? s - h : 0;
-        } else {
-          top = n ? Math.min(s * 0.61, s - h - 43) : Math.max(0, 0.17 * s - h / 2);
-        }
+        // Opposite corners leave the two tap targets clear of the captions.
+        left = n ? 0 : Math.max(0, s - w);
+        top = below ? s - h : 0;
       } else {
         // Anchor the lower callout at the nearest end of the pants, clear of the selector.
         left = n ? s * 1.06 - w : -w * 0.58;
@@ -205,6 +215,7 @@ export function createDetails({ root, $, $$, reduced, on, signal, panel, stopFor
     trackingFrame = 0;
     if (
       signal.aborted ||
+      detailsLayer.hidden ||
       document.hidden ||
       panel.open ||
       root.classList.contains('viewer-away') ||
@@ -232,8 +243,7 @@ export function createDetails({ root, $, $$, reduced, on, signal, panel, stopFor
       if (p.last === x + ',' + y) return;
       p.last = x + ',' + y;
       p.button.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%)';
-      if (!compactDetails.matches || p === activePoint)
-        p.path.setAttribute('d', `M${x} ${y} L${p.elbow} ${p.lineY} H${p.end}`);
+      p.path.setAttribute('d', `M${x} ${y} L${p.elbow} ${p.lineY} H${p.end}`);
     });
     const atRest = reduced.matches || root.classList.contains('motion-paused') || activePoint;
     if (!atRest || (!reduced.matches && performance.now() < settleUntil))

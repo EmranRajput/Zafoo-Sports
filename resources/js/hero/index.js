@@ -77,7 +77,9 @@ function mount(root, items, component) {
   const cycle = $('#cycle');
   const samples = $$('.sample', thumbnails);
   const context = { root, items, $, $$, reduced, on, signal, panel, stopForChoice };
-  const syncProduction = createProduction(context);
+  const production = createProduction(context);
+  const detailsLayer = $('#kitDetails');
+  detailsLayer.hidden = true;
   const garments = createGarments(context);
   const { selection, item, current, makeKit, makePart, reveal } = garments;
   const details = createDetails({ ...context, untilt });
@@ -110,9 +112,9 @@ function mount(root, items, component) {
       component.mobileOpen ||
       component.catalogOpen ||
       root.classList.contains('viewer-away');
-    syncProduction(!obscured && !root.classList.contains('motion-paused'));
+    production.setRunning(!obscured && !root.classList.contains('motion-paused'));
     if (interval) {
-      if (obscured || pointerOnKit) interval.pause();
+      if (obscured || pointerOnKit || detailsLayer.hidden) interval.pause();
       else if (interval.playState === 'paused') interval.play();
     }
   }
@@ -352,6 +354,7 @@ function mount(root, items, component) {
     if (
       reduced.matches ||
       details.inspecting ||
+      e.target.closest('.spot') ||
       e.pointerType === 'touch' ||
       root.classList.contains('motion-paused')
     )
@@ -413,8 +416,24 @@ function mount(root, items, component) {
   untilt();
   applyActive(0, 1, false);
 
+  // Present the current kit only after its images and the first production
+  // frame are ready. A stalled connection must not lock the controls.
+  const openingImages = $$('.fabric img', activeKit).map(img => img.decode());
+  const mediaTimeout = setTimeout(revealDetails, 8000);
+  function revealDetails() {
+    clearTimeout(mediaTimeout);
+    if (signal.aborted || !detailsLayer.hidden) return;
+    detailsLayer.hidden = false;
+    details.positionDetails();
+    updateClock();
+  }
+  Promise.allSettled([production.firstFrame, ...openingImages]).then(() => {
+    if (!signal.aborted) requestAnimationFrame(revealDetails);
+  });
+
   function destroy() {
     if (signal.aborted) return;
+    clearTimeout(mediaTimeout);
     controller.abort();
     if (interval) {
       interval.onfinish = null;

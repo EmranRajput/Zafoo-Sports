@@ -1629,6 +1629,7 @@ body:has(.zafoo-hero dialog[open]) {
 :where(.zafoo-hero) #kitDetails {
   z-index: 3;
   isolation: isolate;
+  container-type: inline-size;
   color: #fff;
 }
 :where(.zafoo-hero) #kitDetails .detail {
@@ -1667,6 +1668,7 @@ body:has(.zafoo-hero dialog[open]) {
   border-radius: 50%;
 }
 :where(.zafoo-hero) .beacon {
+  pointer-events: none;
   width: 0.9rem;
   height: 0.9rem;
   background: var(--accent);
@@ -1854,13 +1856,9 @@ body:has(.zafoo-hero dialog[open]) {
   }
 }
 @media (max-width: 1023px), (max-height: 599px), (max-width: 1200px) and (orientation: portrait) {
-  :where(.zafoo-hero) .feature-copy,
-  :where(.zafoo-hero) .leader {
+  :where(.zafoo-hero) #kitDetails.inspecting .detail:not(.expanded) :is(.feature-copy, .leader) {
     visibility: hidden;
     pointer-events: none;
-  }
-  :where(.zafoo-hero) #kitDetails .detail.expanded .leader {
-    visibility: visible;
   }
   :where(.zafoo-hero) .feature-copy {
     min-width: 0;
@@ -1875,9 +1873,13 @@ body:has(.zafoo-hero dialog[open]) {
   :where(.zafoo-hero) .feature-line {
     font-size: 0.8125rem;
   }
-  :where(.zafoo-hero) .detail.expanded .feature-copy {
-    visibility: visible;
-    pointer-events: auto;
+  @container (width < 360px) {
+    :where(.zafoo-hero) .detail:not(.expanded) .feature-copy {
+      padding: 0.32rem 0.45rem;
+    }
+    :where(.zafoo-hero) .detail:not(.expanded) .feature-line {
+      display: none;
+    }
   }
   :where(.zafoo-hero) #kitDetails .expanded .feature-copy {
     animation: legend-in 0.25s ease-out both;

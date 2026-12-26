@@ -4,27 +4,33 @@ import qualityCheck from '../../hero/videos/quality-check.mp4';
 
 const sources = { cutting, stitching, 'quality-check': qualityCheck };
 
-// The cards already have static backgrounds. Assign one URL at a time, after
-// the opening kit has loaded, so only one decoder needs to play at a time.
+// Only the visible production step needs a video decoder. The stills are
+// also the fallback when motion, data usage or autoplay is restricted.
 export function createProduction({ $, $$, on, signal, reduced }) {
   const strip = $('.production');
   const clips = $$('.production video');
   const connection = navigator.connection;
   if (!clips.length || !('IntersectionObserver' in window) || !clips[0].canPlayType('video/mp4')) {
-    return () => {};
+    return { firstFrame: Promise.resolve(), setRunning() {} };
   }
 
   let current = 0;
   let enabled = false;
-  let visible = false;
-  let ready = false;
-  let startup;
+  let visible;
+  let markReady;
+  const firstFrame = new Promise(resolve => { markReady = resolve; }).then(clip => {
+    // 'playing' can fire while the first frame is still fully transparent.
+    if (clip) return Promise.allSettled(clip.getAnimations().map(animation => animation.finished));
+  });
 
   function sync() {
     const clip = clips[current];
-    if (!clip || signal.aborted) return;
-    if (!ready || !visible || !enabled || reduced.matches || connection?.saveData) {
-      clip.pause();
+    if (signal.aborted) return;
+    // Wait for the observer's initial measurement before choosing a fallback.
+    if (visible === undefined) return;
+    if (!clip || !visible || !enabled || reduced.matches || connection?.saveData) {
+      clip?.pause();
+      markReady();
       return;
     }
     if (!clip.paused) return;
@@ -36,8 +42,8 @@ export function createProduction({ $, $$, on, signal, reduced }) {
       // A pause while buffering is normal. Autoplay restrictions keep the still.
       if (signal.aborted || error.name === 'AbortError') return;
       clip.classList.remove('has-frame');
-      if (error.name === 'NotAllowedError') return;
-      skipFailed(clip);
+      if (error.name === 'NotAllowedError') markReady();
+      else skipFailed(clip);
     });
   }
 
@@ -59,7 +65,10 @@ export function createProduction({ $, $$, on, signal, reduced }) {
   observer.observe(strip);
 
   for (const clip of clips) {
-    on(clip, 'playing', () => clip.classList.add('has-frame'));
+    on(clip, 'playing', () => {
+      clip.classList.add('has-frame');
+      markReady(clip);
+    });
     on(clip, 'error', () => skipFailed(clip));
     on(clip, 'ended', () => {
       current = (current + 1) % clips.length;
@@ -69,17 +78,7 @@ export function createProduction({ $, $$, on, signal, reduced }) {
   on(reduced, 'change', sync);
   if (connection?.addEventListener) on(connection, 'change', sync);
 
-  function afterLoad() {
-    startup = setTimeout(() => {
-      ready = true;
-      sync();
-    }, 900);
-  }
-  if (document.readyState === 'complete') afterLoad();
-  else on(window, 'load', afterLoad, { once: true });
-
   signal.addEventListener('abort', () => {
-    clearTimeout(startup);
     observer.disconnect();
     // Livewire can cache the DOM for back/forward navigation.
     for (const clip of $$('video', strip)) {
@@ -92,8 +91,11 @@ export function createProduction({ $, $$, on, signal, reduced }) {
     }
   });
 
-  return (running) => {
-    enabled = running;
-    sync();
+  return {
+    firstFrame,
+    setRunning(running) {
+      enabled = running;
+      sync();
+    },
   };
 }
